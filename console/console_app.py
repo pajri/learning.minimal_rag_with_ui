@@ -36,11 +36,6 @@ def main() -> None:
         collection_name="rag_collection",
         embedding_function=embedding._embeddings,
     )
-    question_store = ChromaStore(
-        collection_name="rag_question",
-        embedding_function=embedding._embeddings,
-    )
-
     llm = OllamaProvider(model=settings.language_model)
     reranker = CrossEncoderReranker()
 
@@ -48,7 +43,6 @@ def main() -> None:
         llm=llm,
         reranker=reranker,
         vectorstore_chunk=chunk_store,
-        vectorstore_question=question_store,
     )
     rag_service = RagService(pipeline_head=pipeline)
 

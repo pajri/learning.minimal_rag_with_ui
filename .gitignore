@@ -210,3 +210,15 @@ chroma_db/
 
 *.xlsx
 ragas_dataset*.json
+# Local environment and runtime data
+.env
+chroma_db/
+__pycache__/
+*.py[cod]
+code.ui.*
+rag_clean_project.zip
+
+# windows folder cofig 
+FolderIcon-281bad65.ico
+desktop.ini
+diff_staged.txt

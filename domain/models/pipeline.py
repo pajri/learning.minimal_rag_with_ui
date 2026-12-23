@@ -28,18 +28,12 @@ class RagPipelineContext(PipelineContext):
     """
 
     query: str = ""
-    model: str = "deepseek-r1:1.5b"
     expanded_queries: list[str] = field(default_factory=list)
 
-    vectorstore_chunk: object = None
-    vectorstore_question: object = None
-
     documents: list[Document] = field(default_factory=list)
-    approved_chunks: list[Document] = field(default_factory=list)
 
     system_prompt: str = ""
     user_prompt: str = ""
     answer: str = ""
 
-    status: str = ""
     error_response: RagPipelineErrorResponse | None = None

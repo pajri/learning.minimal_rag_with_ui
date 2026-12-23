@@ -20,7 +20,6 @@ class QueryExpansionStep(BasePipelineStep):
         self._llm = llm
 
     def handle(self, context: RagPipelineContext) -> None:
-        model = context.model
         query = context.query
 
         prompt = f"""Generate 3 alternative search queries.

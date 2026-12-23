@@ -24,11 +24,9 @@ class ContextRetrievalStep(BasePipelineStep):
     def __init__(
         self,
         vectorstore_chunk: VectorStorePort,
-        vectorstore_question: VectorStorePort,
         distance_threshold: float = _DISTANCE_THRESHOLD,
     ) -> None:
         self._vectorstore_chunk = vectorstore_chunk
-        self._vectorstore_question = vectorstore_question
         self._distance_threshold = distance_threshold
 
     # ------------------------------------------------------------------
@@ -49,7 +47,6 @@ class ContextRetrievalStep(BasePipelineStep):
 
         # Short-circuit when nothing was found.
         if len(contexts) == 0:
-            rag_context.status = "error"
             rag_context.error_response = RagPipelineErrorResponse(
                 pipeline_name="ContextRetrievalStep",
                 error_message="No relevant context found for the question.",

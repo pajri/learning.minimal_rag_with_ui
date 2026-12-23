@@ -21,4 +21,3 @@ class LlmInvokeStep(BasePipelineStep):
         logger.info("Invoking LLM with system + user prompt.")
         answer = self._llm.chat(rag_context.system_prompt, rag_context.user_prompt)
         rag_context.answer = answer
-        rag_context.status = "DONE"

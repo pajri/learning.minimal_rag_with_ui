@@ -75,7 +75,7 @@ class FilteringService:
     # ------------------------------------------------------------------
     # Output filtering
     # ------------------------------------------------------------------
-    def check_output(self, answer: str, contexts: list) -> OutputFilterOutcome:
+    def check_output(self, answer: str) -> OutputFilterOutcome:
         """Run output filtering on the LLM answer."""
         result = self._output_filter.filter(answer)
         if not result.valid:

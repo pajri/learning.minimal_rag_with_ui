@@ -27,12 +27,8 @@ class Settings(BaseSettings):
     # -- model identifiers -----------------------------------------------------
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     language_model: str = "qwen2:0.5b"
-    query_expansion_model: str = "deepseek-r1:1.5b"
-    evaluation_model: str = "gpt-4o-mini"
 
     # -- thresholds ------------------------------------------------------------
-    distance_threshold: float = 0.5
-
     # -- API keys --------------------------------------------------------------
     deepseek_api_key: str | None = None
     openai_api_key: str | None = None

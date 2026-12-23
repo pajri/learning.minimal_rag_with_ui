@@ -83,7 +83,6 @@ _rag_pipeline = create_rag_pipeline(
     llm=_ollama_llm,
     reranker=_reranker,
     vectorstore_chunk=_vectorstore_chunk,
-    vectorstore_question=_vectorstore_question,
 )
 
 _rag_service = RagService(pipeline_head=_rag_pipeline)
@@ -96,14 +95,6 @@ _ingestion_service = IngestionService(
 # ---------------------------------------------------------------------------
 # FastAPI Depends() factories
 # ---------------------------------------------------------------------------
-
-
-def get_vectorstore_chunk() -> VectorStorePort:
-    return _vectorstore_chunk
-
-
-def get_vectorstore_question() -> VectorStorePort:
-    return _vectorstore_question
 
 
 def get_filtering_service() -> FilteringService:

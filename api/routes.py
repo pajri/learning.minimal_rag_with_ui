@@ -14,15 +14,12 @@ from api.dependencies import (
     get_filtering_service,
     get_ingestion_service,
     get_rag_service,
-    get_vectorstore_chunk,
-    get_vectorstore_question,
 )
 from api.schemas import ApiResponse, AskRequest, AskResponse, IngestRequest, SourceDocumentResponse
 from application.dto.filtering_dto import FilterDecision
 from application.services.filtering_service import FilteringService
 from application.services.ingestion_service import IngestionService
 from application.services.rag_service import RagService
-from domain.ports.vector_store_port import VectorStorePort
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -139,7 +136,7 @@ def ask(
 
     # ---- output filtering ---------------------------------------------------
     output_outcome = filtering_service.check_output(
-        rag_result.answer, rag_result.source_documents
+        rag_result.answer
     )
     if not output_outcome.valid:
         logger.info("Output rejected: %s", output_outcome.reason)
