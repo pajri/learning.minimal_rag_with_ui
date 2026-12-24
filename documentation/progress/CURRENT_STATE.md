@@ -35,8 +35,14 @@
 - `npm test` from `frontend/`: 4 passed.
 - `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
 - `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
-- Backend full suite: `python -m unittest discover -s tests -v` passed, 9 tests (CORS, ingestion replacement, and upload parser). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
-- `python .\tests\test_upload_parser.py -v` from `backend/`: 6 passed.
+- Backend full suite: `python -m unittest discover -s tests -v` passed, 10 tests (CORS, ingestion replacement, and upload parser). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
+- `python .\tests\test_upload_parser.py -v` from `backend/`: 7 passed, including positive PDF extraction.
+
+## Latest verification update
+
+- Added a positive PDF text extraction case to `backend/tests/test_upload_parser.py`; all 7 parser tests and all 10 backend tests pass.
+- Recompiled backend modules successfully.
+- Updated this checkpoint, roadmap, and handoff with the latest verification and model-download blocker.
 
 ## Immediate checkpoint
 
