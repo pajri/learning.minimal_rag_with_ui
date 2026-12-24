@@ -1,13 +1,13 @@
 # Project Context
 
 **Last reviewed:** 2026-12-24  
-**Purpose:** Compact, durable context for developers and LLMs joining this repository.
+**Purpose:** Stable, compact context for developers and LLMs joining this repository.
 
 ## Product goal
 
 Build a multi-user Retrieval-Augmented Generation (RAG) application. Users organize source material into Knowledge Bases (KBs), share KBs and individual documents, and ask questions over only the content they are authorized to access.
 
-The repository is a monorepo with an existing FastAPI RAG backend. The target product adds an independent Next.js frontend, PostgreSQL relational persistence, authentication, KB/document sharing, and permission-aware retrieval.
+The repository currently contains a FastAPI RAG backend. The target product adds an independent Next.js frontend, PostgreSQL relational persistence, authentication, KB/document sharing, and permission-aware retrieval.
 
 ## Repository layout
 
@@ -29,58 +29,62 @@ repository/
     ├── api/
     ├── architecture/
     ├── decisions/
+    ├── history/
     └── progress/
 ```
 
-`frontend/` does not exist yet. Root-level deployment/operations `infrastructure/` is reserved for future use and is distinct from `backend/infrastructure/`, the Python adapter package.
+`frontend/` does not exist in the reviewed source snapshot. Root-level deployment/operations `infrastructure/` is reserved for future use and is distinct from `backend/infrastructure/`, the Python adapter package.
 
 ## Technology and architectural direction
 
 | Concern | Direction | Status |
 |---|---|---|
-| Frontend | Next.js, independent application | Agreed; not created |
-| Backend | FastAPI, independent application | Implemented |
-| Backend architecture | Hexagonal Architecture | Existing structure; preserve |
-| Relational data | PostgreSQL | Agreed target; not implemented |
-| Vector store | ChromaDB | Implemented locally |
-| LLM runtime | Ollama adapter | Implemented |
+| Frontend | Next.js, independent application | Accepted direction; not created |
+| Backend | FastAPI | Implemented |
+| Backend architecture | Hexagonal Architecture | Existing package structure; preserve and continue refining boundaries |
+| Relational data | PostgreSQL | Accepted target; not implemented |
+| Vector store | ChromaDB | Implemented locally; no multi-user authorization scope |
 | Embeddings | Hugging Face/Sentence Transformers adapter | Implemented |
-| Browser-to-API | Browser calls FastAPI directly; Next.js is not a BFF | Agreed |
-| Authentication authority | FastAPI | Agreed target; not implemented |
+| LLM generation | Ollama adapter selected in current API wiring | Implemented |
+| Reranking | Sentence Transformers cross-encoder adapter | Implemented |
+| Browser-to-API | Browser calls FastAPI directly; Next.js is not a BFF | Accepted direction |
+| Authentication authority | FastAPI | Accepted target; not implemented |
 
 ## Current RAG behavior
 
-The current backend exposes:
-- `POST /ingest`: accepts serialized JSON strings for document and/or question data, clears both Chroma collections, then ingests supplied data.
-- `POST /ingest_file`: clears both collections and loads configured local dataset files.
-- `POST /ask`: runs input filtering, query expansion, Chroma document-chunk retrieval, distance filtering/deduplication, reranking, prompt construction, Ollama generation, output filtering, and returns an answer with source chunks.
+The current backend exposes three routes:
+- `POST /ingest`: accepts optional `document` and `question` strings. The service expects each supplied string to contain serialized JSON. It clears both Chroma collections before loading the supplied data.
+- `POST /ingest_file`: clears both Chroma collections and loads the configured local document and question-mapping datasets.
+- `POST /ask`: accepts a question, applies input filtering, expands the query, retrieves document chunks from Chroma, filters by distance, deduplicates and reranks the chunks, builds the prompt, invokes the configured Ollama model, applies output filtering, and returns the answer and source chunks.
 
-The `rag_question` collection is populated during ingestion but is not used by the current query pipeline. Current ingestion is destructive at collection level and is not a multi-user ingestion contract. Retrieval has no user identity or permission scope.
+The question-mapping collection is populated during ingestion but is not used by the current question-answering retrieval path. Current retrieval has no authenticated user identity, KB scope, or permission filter. Whole-collection deletion during ingestion is destructive and is not suitable as a multi-user or incremental-ingestion design.
+
+For exact route schemas and response branches, see [`api/API_CONTRACT.md`](api/API_CONTRACT.md). For verified implementation details and validation limits, see [`progress/CURRENT_STATE.md`](progress/CURRENT_STATE.md).
 
 ## Product domain direction
 
-Target concepts include `User`, `KnowledgeBase`, KB membership, `Document`, document-level permission, `DocumentChunk`, and authenticated refresh-token `Session`. `Conversation` and `Message` may be added if persisted chat history is required.
+Target concepts include `User`, `KnowledgeBase`, KB membership, `Document`, document-level permission, `DocumentChunk`, and authenticated refresh-token `Session`. `Conversation` and `Message` may be introduced if persisted chat history is required.
 
-KB is the primary document organization and sharing boundary. Sharing is required at both KB and document level. Exact permission precedence, role capabilities, ownership rules, and whether document grants can expand access beyond KB membership remain open. See ADR-001.
+KB is the primary document organization and sharing boundary. Both KB-level membership and document-level sharing are required capabilities. Exact ownership rules, role capabilities, permission precedence, document-to-KB cardinality, and whether direct document grants can expand access beyond KB membership remain open in [ADR-001](decisions/ADR-001-kb-and-sharing.md).
 
 ## Authentication direction
 
-Agreed direction:
+The accepted high-level direction is:
 - Public registration.
 - FastAPI is the authority for authentication and authorization.
-- Short-lived JWT access token held in browser memory, not localStorage.
-- Opaque refresh token in an HTTP-only secure cookie.
-- Refresh token stored as a hash in PostgreSQL and rotated on refresh.
+- Short-lived access JWT held in browser memory, not localStorage.
+- Opaque refresh token delivered through an HTTP-only secure cookie.
+- Refresh-token hash and session state stored in PostgreSQL; refresh tokens rotate.
 - Multiple active sessions per user.
 
-Token lifetimes, JWT claims/algorithm/key management, password hashing/policy, refresh-token reuse response, concurrent refresh handling, CSRF strategy, cookie attributes, CORS origins, email verification, recovery, and abuse controls must be finalized before production implementation. See ADR-002.
+Token lifetimes, JWT claims/algorithm/key management, password hashing/policy, refresh-token replay and concurrency behavior, CSRF strategy, cookie attributes, CORS origins, email verification, account recovery, and abuse controls remain open in [ADR-002](decisions/ADR-002-authentication-and-sessions.md).
 
 ## Authorization and retrieval requirements
 
 - FastAPI derives identity from a validated access token.
-- FastAPI derives allowed KB/document scope from PostgreSQL and the authenticated user.
+- FastAPI derives allowed KB/document scope from trusted persisted authorization data and the authenticated user.
 - Never trust client-supplied KB/document IDs as proof of access.
-- Apply mandatory authorization constraints during vector candidate retrieval, not only after retrieving unrestricted content.
+- Apply mandatory authorization constraints during vector candidate retrieval; do not retrieve unrestricted private content and rely only on post-filtering.
 - Verify source-document access before returning citations/source chunks.
 - Do not put unauthorized text into the LLM context.
 - Fail closed when the access scope cannot be resolved.
@@ -88,21 +92,23 @@ Token lifetimes, JWT claims/algorithm/key management, password hashing/policy, r
 
 ## Documentation map
 
-- `AGENTS.md`: repository and LLM working instructions.
-- `documentation/PROJECT_CONTEXT.md`: this overview.
-- `documentation/ARCHITECTURE_DECISIONS.md`: index of durable decisions.
-- `documentation/architecture/`: system, domain, frontend, backend, and migration design.
-- `documentation/decisions/`: individual ADR records.
-- `documentation/api/API_CONTRACT.md`: current routes and target API contract.
-- `documentation/progress/PROGRESS.md`: existing project progress overview.
-- `documentation/progress/CURRENT_STATE.md`: verified implementation checkpoint.
-- `documentation/progress/NEXT_STEPS.md`: ordered backlog.
-- `documentation/progress/HANDOFF.md`: instructions for resuming in a new LLM session.
+- Root `AGENTS.md`: permanent repository rules, LLM reading order, task workflow, and phase-transition controls.
+- `ROADMAP.md`: authoritative project phases, current phase/status, dependencies, and exit criteria.
+- `PROJECT_CONTEXT.md`: this stable product and repository overview.
+- `progress/CURRENT_STATE.md`: verified implementation facts, completed-work summary, and known limitations.
+- `progress/NEXT_STEPS.md`: ordered tasks for the active phase.
+- `progress/HANDOFF.md`: concise instructions for resuming the current task in a new LLM session.
+- `ARCHITECTURE_DECISIONS.md`: decision index; detailed rationale belongs in each ADR.
+- `decisions/`: individual architecture decision records.
+- `architecture/`: system, backend, domain, and frontend architecture.
+- `api/API_CONTRACT.md`: source-verified current routes and proposed target API capabilities.
+- `history/`: historical records; not required reading for every task.
+- `diagram.drawio` and `ask_diagram.jpg`: architecture and RAG-flow diagrams.
 
 ## Working principles
 
-1. Source code and tests establish what is implemented.
-2. ADRs establish accepted architectural direction and rationale.
-3. Progress documents describe the latest verified checkpoint.
+1. Source code and test results establish what is implemented.
+2. Accepted ADRs establish approved architectural decisions and rationale.
+3. The roadmap establishes phase status; the current-state document establishes verified implementation facts.
 4. Proposals must never be described as implemented.
-5. Every meaningful task should leave a small, verified handoff.
+5. If documents conflict, report the conflict instead of silently choosing a source.

@@ -1,92 +1,112 @@
-# Next Steps
+# Next Steps — Phase 2
 
-**Last reviewed:** 2026-12-24  
-**Purpose:** Ordered backlog for the agreed full-stack RAG direction. This is planning, not a claim that work is underway.
+**Applies to:** Phase 2 — Architecture Finalization & Technical Design.  
+**Phase status:** See [`ROADMAP.md`](../ROADMAP.md); that file is authoritative.
 
-## Phase 0 — Repository safety and baseline
+> This file is the actionable task list for the active phase. It does not duplicate the full roadmap or report implementation status. See [`CURRENT_STATE.md`](CURRENT_STATE.md) for verified facts.
 
-1. Verify the actual Git working tree and current branch.
-2. Confirm `.env`, local `.env.*`, `chroma_db/`, `__pycache__/`, `.pyc`, generated archives, and local model data are excluded from Git as appropriate.
-3. If credentials were included in a shared archive, rotate them.
-4. Run backend syntax/import checks from `backend/`; record exact commands and results.
-5. Add an automated test foundation if absent; do not report empty test discovery as meaningful test coverage.
+## Objective
 
-**Exit criteria:** Clean, understood Git baseline; secrets/runtime data excluded; reproducible backend setup and validation commands documented.
+Complete the product/security decisions and technical designs needed to implement the multi-user RAG application without guessing important authorization, data-lifecycle, or session-security behavior. Do not begin Phase 3 implementation until Phase 2 exit criteria are satisfied and the project owner approves the transition.
 
-## Phase 1 — Finalize domain and authorization policy
+## Ordered work plan
 
-1. Decide KB owner representation, ownership transfer, and KB deletion behavior.
-2. Decide membership roles and exact capabilities.
-3. Decide whether direct document grants can expand access to non-members or only restrict inherited KB access.
-4. Define permission precedence and whether explicit deny exists.
-5. Decide document-to-KB cardinality.
-6. Define revocation behavior for in-flight requests, caches, and stale/orphaned chunks.
-7. Decide 403 versus 404 behavior for inaccessible resources.
+### A. KB ownership and document authorization policy
 
-**Exit criteria:** ADR-001 and `DOMAIN_MODEL.md` specify deterministic authorization rules with examples.
+**Primary document:** [`ADR-001`](../decisions/ADR-001-kb-and-sharing.md)
 
-## Phase 2 — Finalize authentication/session security
+Discuss options and trade-offs with the project owner, then record the selected decisions:
+1. Who owns a KB, and whether ownership can be transferred.
+2. What happens when a KB owner leaves or deletes their account.
+3. Which membership roles exist and the exact capabilities of each role.
+4. Whether direct document grants can expand access to non-members, only restrict inherited KB access, or support both allow and deny rules.
+5. How membership permissions and direct document permissions interact; define precedence with concrete examples.
+6. Whether a document can belong to one or multiple KBs.
+7. How revocation affects active requests, caches, and previously retrieved content.
+8. How document deletion and re-indexing remove or invalidate Chroma chunks.
+9. Whether inaccessible resources return 403 or 404 and why.
 
-1. Decide access-token lifetime and refresh-token idle/absolute lifetime.
-2. Define JWT issuer, audience, claims, algorithm, signing-key storage, and rotation.
-3. Select password hashing implementation and password policy.
-4. Decide email verification, password reset, and account recovery requirements.
-5. Define refresh-token rotation transaction, reuse detection, and concurrent-refresh behavior.
-6. Define session list/revoke and logout-all behavior.
-7. Define CSRF defense, CORS allowlist, and cookie attributes for local and production environments.
-8. Confirm deployment origins are compatible with the selected cookie policy.
+**Deliverable:** ADR-001 records explicit accepted decisions, rationale, consequences, and examples. Any intentionally deferred question is marked Open and has a safe implementation rule where necessary.
 
-**Exit criteria:** ADR-002 contains implementable security requirements and API contract defines request/response/error behavior.
+### B. Authentication and session security
 
-## Phase 3 — Data and integration design
+**Primary document:** [`ADR-002`](../decisions/ADR-002-authentication-and-sessions.md)
 
-1. Design PostgreSQL schema and migrations for users, KBs, memberships, documents, document permissions, and refresh sessions.
-2. Define stable IDs and uniqueness/foreign-key constraints.
-3. Define document/chunk metadata linking Chroma records to relational documents and KBs.
-4. Define PostgreSQL-to-Chroma consistency, retry, and reconciliation strategy.
-5. Define safe document ingestion, update, delete, retry, and re-index behavior.
-6. Define mandatory authorization filters and defense-in-depth checks for retrieval and source return.
+Discuss options and trade-offs with the project owner, then finalize:
+1. Access-token lifetime and refresh-token idle/absolute lifetime.
+2. JWT issuer, audience, claims, signing algorithm, key storage, and key rotation.
+3. Password hashing implementation and password policy.
+4. Email verification, password reset, account recovery, and registration abuse controls.
+5. Refresh rotation transaction behavior, reuse detection, and concurrent refresh behavior.
+6. Session listing, individual revocation, logout, and logout-all requirements.
+7. Cookie attributes for local and production environments.
+8. CSRF defense and allowed CORS origins.
 
-**Exit criteria:** Reviewed schema, migration plan, vector metadata contract, and failure/recovery behavior.
+**Deliverable:** ADR-002 contains implementable security requirements and identifies any decisions intentionally deferred beyond the first release.
 
-## Phase 4 — Backend implementation
+### C. Domain and relational data design
 
-Recommended order:
-1. PostgreSQL connection/configuration and migration infrastructure.
-2. Domain models and repository ports.
-3. Persistence adapters and repository tests.
-4. Authentication use cases and security adapters.
-5. FastAPI registration/login/refresh/logout/current-user routes and dependencies.
-6. KB/document/membership/permission use cases and routes.
-7. Permission-aware retrieval ports/adapters and application use cases.
-8. Scoped ingestion/update/delete and index reconciliation.
-9. Integration and security tests.
+**Primary documents:** [`DOMAIN_MODEL.md`](../architecture/DOMAIN_MODEL.md), [`BACKEND_ARCHITECTURE.md`](../architecture/BACKEND_ARCHITECTURE.md)
 
-**Exit criteria:** Backend enforces authentication and authorization at API and retrieval layers; tests cover negative access cases.
+1. Update the domain model based on accepted ADR-001 and ADR-002 decisions.
+2. Define entities, relationships, ownership, lifecycle, and invariants.
+3. Design PostgreSQL tables, keys, constraints, indexes, and deletion behavior.
+4. Define repository ports and which layer owns each business rule.
+5. Verify that the design preserves the existing Hexagonal Architecture.
 
-## Phase 5 — Next.js frontend
+**Deliverable:** Reviewed domain model and PostgreSQL schema design consistent with both ADRs.
 
-1. Create an independent Next.js app under `frontend/`.
-2. Add typed API client for direct FastAPI communication.
-3. Implement login, registration, refresh, logout, and current-user flow.
-4. Keep access JWT in memory; use HTTP-only refresh-cookie flow.
-5. Coordinate concurrent refresh requests and retry a failed API request at most once.
-6. Implement KB, document, membership, sharing, and chat screens against finalized API contracts.
-7. Add frontend tests for session expiry, refresh, logout, and authorization failures.
+### D. PostgreSQL and ChromaDB integration design
 
-**Exit criteria:** Frontend uses FastAPI as API authority and does not make authorization decisions.
+**Primary documents:** [`BACKEND_ARCHITECTURE.md`](../architecture/BACKEND_ARCHITECTURE.md), [`DOMAIN_MODEL.md`](../architecture/DOMAIN_MODEL.md)
 
-## Phase 6 — Deployment and operations
+1. Define stable document IDs and chunk IDs across PostgreSQL and ChromaDB.
+2. Define required Chroma metadata, including document/KB identifiers needed for filtering.
+3. Define how authorization scope is resolved from PostgreSQL and applied to candidate retrieval.
+4. Define ingestion, update, delete, retry, re-index, and reconciliation flows.
+5. Define behavior when PostgreSQL and ChromaDB disagree or one store is unavailable.
+6. Ensure unauthorized content cannot enter the LLM prompt or be returned as a source.
 
-1. Choose hosting and production origins.
-2. Configure HTTPS, secrets, CORS, cookie policy, database connectivity, and Chroma persistence/hosting.
-3. Add structured logs, metrics, tracing, health checks, and alerts.
-4. Define backup/restore and disaster-recovery procedures.
-5. Run end-to-end tests in a production-like environment.
-6. Review threat model and access-control edge cases before public exposure.
+**Deliverable:** Document/vector lifecycle and failure-recovery design, including security enforcement points.
 
-**Exit criteria:** Reproducible deployment, tested recovery, documented security posture.
+### E. Target API contract
 
-## Immediate next task
+**Primary document:** [`API_CONTRACT.md`](../api/API_CONTRACT.md)
 
-Start with **Phase 0**: verify repository hygiene and establish a repeatable backend test/check baseline. Resolve open authorization questions in Phase 1 before designing database migrations.
+1. Keep current implemented endpoints separate from proposed target capabilities.
+2. Define target authentication/session operations.
+3. Define KB, membership, document, and sharing operations.
+4. Define the permission-aware ask request and source response.
+5. Specify authentication, authorization, request/response schemas, status codes, error codes, and pagination where relevant.
+6. Cross-check target contracts against accepted ADRs and the domain model.
+
+**Deliverable:** An implementable target API contract. Candidate paths remain Proposed until approved.
+
+### F. Repository and validation readiness
+
+1. Inspect the actual branch and `git status` in the working repository. Do not stage, reset, or discard changes without explicit approval.
+2. Verify ignore rules for `.env`, local `.env.*`, Chroma persistence, model files, caches, and generated archives.
+3. If real credentials were included in a shared archive, rotate them.
+4. Record reproducible environment setup and backend validation commands.
+5. Establish a minimal automated test foundation; zero discovered tests must not be described as coverage.
+6. Determine a safe way to verify FastAPI startup without unintended heavyweight model initialization/downloads.
+
+**Deliverable:** Known Git/repository state, safe repository hygiene, and a reproducible validation baseline.
+
+## Phase 2 completion checklist
+
+- [ ] ADR-001 decisions required for implementation are accepted.
+- [ ] ADR-002 decisions required for implementation are accepted.
+- [ ] `DOMAIN_MODEL.md` matches the accepted ADRs.
+- [ ] PostgreSQL schema and migration design are reviewed.
+- [ ] PostgreSQL–ChromaDB lifecycle and recovery design are documented.
+- [ ] Authorization enforcement points are explicit: vector retrieval, prompt assembly, and source return.
+- [ ] `API_CONTRACT.md` defines the agreed target API behavior.
+- [ ] Existing implemented API behavior remains accurately documented.
+- [ ] Repository safety and validation baseline are checked or explicitly recorded as accepted blockers with an owner and plan.
+- [ ] `ARCHITECTURE_DECISIONS.md` and affected architecture documents reflect accepted decisions.
+- [ ] Project owner approves moving to Phase 3.
+
+## First task
+
+Start Workstream A, item 1: **Who owns a Knowledge Base, and can ownership be transferred?** Present options and trade-offs to the project owner. Do not choose the policy on the owner's behalf. After the owner decides, record the decision and rationale in ADR-001 before propagating it into the domain model, database design, retrieval design, and API contract.

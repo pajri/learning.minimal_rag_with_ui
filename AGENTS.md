@@ -1,72 +1,110 @@
-# Repository Guide for Codex
+# Repository Guide for Coding Agents
 
-## Repository boundaries
+These instructions apply to Codex, Claude Code, and other coding agents working in this repository.
 
-- The monorepo migration is complete. The existing FastAPI/RAG application is under `backend/`; shared docs remain under root `documentation/`.
-- `frontend/` is a planned independent Next.js application and does not exist yet. Do not create it unless requested.
-- Root `infrastructure/` is reserved for future deployment configuration. The Python adapter package is `backend/infrastructure/`.
-- Preserve the backend's Hexagonal Architecture: HTTP adapters in `backend/api/`, use cases/DTOs in `backend/application/`, business/pipeline logic and ports in `backend/domain/`, and vendor/storage adapters in `backend/infrastructure/`.
+## 1. Repository boundaries
 
-## Change discipline
+- The monorepo migration is complete. The existing FastAPI/RAG application is under `backend/`; shared documentation is under root `documentation/`.
+- `frontend/` is a planned independent Next.js application and does not exist yet. Do not create it unless the project owner requests it.
+- Root `infrastructure/` is reserved for future deployment/operations configuration. The Python adapter package is `backend/infrastructure/`.
+- Preserve the backend's Hexagonal Architecture: HTTP adapters in `backend/api/`, use cases and DTOs in `backend/application/`, business/pipeline logic and ports in `backend/domain/`, and vendor/storage adapters in `backend/infrastructure/`.
 
-- Inspect actual files and current documentation before editing; distinguish implemented behavior from agreed decisions and proposals.
-- Do not implement authentication or alter business logic without a direct request.
-- Do not delete source, datasets, notebooks, diagrams, local vector data, or user files.
+## 2. Change discipline
+
+- Inspect actual files and current documentation before editing. Distinguish implemented behavior from accepted decisions and proposals.
+- Do not implement authentication or alter business logic without a direct request and an approved task scope.
+- Do not delete source code, datasets, notebooks, diagrams, local vector data, or user files unless explicitly requested and approved.
 - Do not move or rename project files unless directly requested and approved. Keep frontend and backend independent.
 - Do not claim validation that was not performed. Run backend commands from `backend/` unless intentionally testing another supported invocation.
+- Do not stage, reset, discard, or overwrite existing Git changes without explicit approval.
 
-## Secrets and generated data
+## 3. Secrets and generated data
 
 - Never commit `.env`, `.env.*` local files (including frontend `.env.local`), credentials, or tokens. Keep example templates such as `.env.example` tracked intentionally.
 - Never commit ChromaDB runtime/persisted data (`chroma_db/` at root or nested under an application). Confirm ignore rules and Git status before staging changes.
-- Avoid printing secret values while inspecting configuration.
+- Avoid printing secret values while inspecting configuration. If a shared archive exposed real credentials, recommend rotating them without reproducing their values.
 
-## Runtime conventions
+## 4. Runtime conventions
 
-- Backend startup: from `backend/`, run `uvicorn api.main:app --reload` or `./run.bat` on Windows.
-- Backend settings derive their base directory from `backend/infrastructure/config.py`; keep the backend `.env` and `dataset/` at the expected paths. Chroma's default persistence path is relative to the backend working directory.
-- The research notebook references legacy `app.*` modules absent from the current repository; do not present it as runnable unless those imports are resolved or the notebook is explicitly treated as legacy.
+- Backend startup: from `backend/`, run `uvicorn api.main:app --reload` or `run.bat` on Windows.
+- Backend settings derive their base directory from `backend/infrastructure/config.py`; keep the backend `.env` and `dataset/` at the expected paths. Chroma's default persistence path is relative to the process working directory.
+- The research notebook references legacy `app.*` modules absent from the current repository. Do not present it as runnable unless those imports are resolved or the notebook is explicitly treated as legacy.
 
-## Documentation
+## 5. Required documentation reading order
 
-- Shared architecture, ADRs, API contract, diagrams, migration record, and progress remain under root `documentation/`.
-- Update progress only with verified current status. Mark target functionality as proposed until implemented.
-## Persistent context and session continuity
+At the start of a new session or task, read these files in order:
 
-The repository is the persistent source of truth. Do not rely on chat history or model memory as the only record of project knowledge.
+1. `AGENTS.md` (this file): permanent repository rules and working constraints.
+2. `documentation/PROJECT_CONTEXT.md`: product purpose, repository layout, and stable architectural context.
+3. `documentation/ROADMAP.md`: authoritative project phases, current phase, phase status, dependencies, and exit criteria.
+4. `documentation/progress/CURRENT_STATE.md`: verified implementation facts, completed work, and known limitations.
+5. `documentation/progress/NEXT_STEPS.md`: ordered actionable tasks for the active phase.
+6. `documentation/progress/HANDOFF.md` when resuming work from another session or LLM.
 
-Before starting a task:
-1. Read `documentation/PROJECT_CONTEXT.md`.
-2. Read `documentation/progress/CURRENT_STATE.md` and `documentation/progress/NEXT_STEPS.md`.
-3. Read relevant architecture documents, ADRs, and API contracts.
-4. Inspect the actual source code and Git working tree before assuming documentation is current.
+Then read only the task-relevant material:
 
-Use this evidence order when information conflicts:
-1. Current source code and executable tests for implemented behavior.
-2. Accepted ADRs and explicit project-owner decisions for intended behavior.
-3. Current-state and handoff documents for task progress.
-4. Other architecture documents and proposals.
-5. Conversation history only when the information has not been captured elsewhere.
+7. Relevant ADRs under `documentation/decisions/` before changing behavior governed by those decisions.
+8. Relevant architecture documents under `documentation/architecture/`.
+9. `documentation/api/API_CONTRACT.md` when changing or implementing API behavior.
+10. Relevant source code and tests. Source code and test results, not documentation, determine what is implemented.
 
-Never silently resolve a conflict. Report it and ask for a decision when it affects behavior or architecture.
+Do not read every design document for every small task. Read all documents that govern the requested change.
 
-### Context-window and handoff protocol
+## 6. Documentation responsibilities and authority
 
-Do not wait until the context window is exhausted. At the end of every meaningful task:
-1. Update `documentation/progress/CURRENT_STATE.md` with verified changes, files changed, validation performed, and remaining issues.
-2. Update `documentation/progress/NEXT_STEPS.md` if priorities or dependencies changed.
-3. Update `documentation/progress/HANDOFF.md` with the exact task to resume, relevant files, decisions, blockers, and first next action.
-4. Update architecture documents or ADRs only when durable design decisions change.
-5. Keep handoff notes concise; do not paste the entire conversation into project documentation.
+- `ROADMAP.md` is the single authority for phase names, order, status, dependencies, and phase exit criteria.
+- `CURRENT_STATE.md` is the single current checkpoint for verified implementation status, completed-work summary, and known limitations. It is not a second roadmap or task checklist.
+- `NEXT_STEPS.md` is the actionable task list for the active phase. It does not replace the roadmap.
+- `HANDOFF.md` is a short session-resumption note: where to resume, what to read, and the immediate task. It points to the other documents instead of copying them.
+- `PROJECT_CONTEXT.md` is stable project context, not a progress log.
+- `ARCHITECTURE_DECISIONS.md` is an index. The individual ADR is authoritative for its detailed decision, rationale, and consequences.
+- Architecture documents describe intended structure and constraints; they do not prove implementation.
+- `API_CONTRACT.md` must distinguish source-verified current endpoints from proposed target capabilities.
+- `history/` contains historical records, not current execution instructions.
 
-When continuing in a new conversation:
-1. Read `HANDOFF.md`, `CURRENT_STATE.md`, and `NEXT_STEPS.md`.
-2. Inspect the named files and Git working tree.
-3. Verify that the described checkpoint still matches the repository.
-4. Continue from the first uncompleted step; do not repeat completed work unnecessarily.
+If documents conflict, identify the conflict. Inspect source code for implementation facts. Ask the project owner when a product or architecture decision is unclear; do not silently choose an answer.
 
-Separate completed and verified, changed but unverified, pending, blocked, proposed, and open decisions.
+## 7. Status vocabulary
 
-### Task completion report
+Use these terms consistently:
 
-Report what changed, files changed, important decisions, exact commands/tests and outcomes, what was not tested, risks/blockers, and the next step. Do not claim completion merely because code was written.
+- **Implemented**: present in source and verified by an appropriate check or test.
+- **Accepted**: explicitly approved architectural/product direction; it may not be implemented.
+- **Proposed**: candidate design awaiting approval.
+- **Open**: decision or detail is not settled.
+- **In Progress**: work started but acceptance criteria are not met.
+- **Completed**: all stated acceptance criteria have been verified.
+- **Blocked**: work cannot proceed; name the blocker.
+- **Not Started**: work has not begun.
+- **Historical**: retained for reference; not current execution guidance.
+
+Never use Accepted as a synonym for Implemented. Never mark work complete based only on documentation being written.
+
+## 8. Before a task
+
+1. Identify the active phase in `ROADMAP.md`.
+2. Confirm the task is listed in `NEXT_STEPS.md` or explicitly approved by the project owner.
+3. Read the governing ADR, architecture, and API documents.
+4. Inspect the relevant source and tests to establish the actual starting state.
+5. State material assumptions, conflicts, and decisions that require owner input.
+
+## 9. After a task
+
+1. Run relevant checks/tests and report exact commands and outcomes. Do not claim checks that were not run.
+2. Update the specific ADR/design/API document affected by the work.
+3. Update `CURRENT_STATE.md` with verified outcomes and newly discovered limitations.
+4. Update `NEXT_STEPS.md` with completed/pending tasks and the next concrete action.
+5. Update `HANDOFF.md` when a session ends or another LLM needs to resume.
+6. Update `ROADMAP.md` only when phase-level scope/status/dependencies/exit criteria change or a phase transition occurs.
+7. Do not create additional progress, handoff, or workflow files; use the existing files according to their responsibilities.
+
+## 10. Phase transition control
+
+A phase transition requires verified exit criteria from `ROADMAP.md` and explicit project-owner approval. The LLM must not independently mark a phase complete, skip a phase, or begin the next phase. When a transition is approved, update `ROADMAP.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`, and `HANDOFF.md` together.
+
+## 11. Scope and safety
+
+- For documentation-only tasks, do not modify application source code.
+- Do not implement product features unless explicitly requested and authorized.
+- Do not change an accepted ADR without discussing the change with the project owner and recording its rationale.
+- Do not describe target/proposed behavior as current implementation.

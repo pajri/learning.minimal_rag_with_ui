@@ -44,4 +44,4 @@ The current ingestion replaces all rows in each Chroma collection. It does not a
 
 ## Open model questions
 
-See [ADR-001](../decisions/ADR-001-kb-and-sharing.md) and [PROGRESS.md](../progress/PROGRESS.md) for ownership, membership roles, direct permission semantics, and document/KB deletion behavior. The model should be finalized before designing migrations and authorization queries.
+See [ADR-001](../decisions/ADR-001-kb-and-sharing.md) and [CURRENT_STATE.md](../progress/CURRENT_STATE.md) for ownership, membership roles, direct permission semantics, and document/KB deletion behavior. The model should be finalized before designing migrations and authorization queries.

@@ -9,7 +9,7 @@ A Retrieval-Augmented Generation service with a separate backend application and
 - `frontend/`: planned independent Next.js application; not created yet.
 - root `infrastructure/`: reserved for future deployment configuration; not created yet.
 
-See [Monorepo Migration Plan](documentation/architecture/MONOREPO_MIGRATION_PLAN.md) for the migration record and [AGENTS.md](AGENTS.md) for repository guidance.
+See [the monorepo migration record](documentation/history/MONOREPO_MIGRATION_RECORD.md) for historical migration details and [AGENTS.md](AGENTS.md) for repository and LLM working instructions. Start with [PROJECT_CONTEXT.md](documentation/PROJECT_CONTEXT.md), [ROADMAP.md](documentation/ROADMAP.md), and [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md) for project context and status.
 
 ## Backend setup
 
@@ -31,7 +31,7 @@ uvicorn api.main:app --reload
 
 The equivalent launcher is `backend/run.bat`. Open `http://localhost:8000/docs` for Swagger UI. The process working directory is intentionally `backend/` so Python imports, `.env`, datasets, and relative Chroma persistence resolve consistently.
 
-Run `POST /ingest_file` before `POST /ask` to load sample data. Ingestion currently clears both Chroma collections; preserve this behavior during structure changes and redesign it separately. Current routes and limitations are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md), and implementation status is in [PROGRESS.md](documentation/progress/PROGRESS.md).
+Run `POST /ingest_file` before `POST /ask` to load sample data. Ingestion currently clears both Chroma collections; preserve this behavior during structure changes and redesign it separately. Current routes and limitations are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md), and verified implementation status is in [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md).
 
 ## Current limitations
 

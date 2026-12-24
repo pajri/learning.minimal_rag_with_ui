@@ -1,3 +1,5 @@
+> **Historical record:** The migration described here has been executed. This file is retained for traceability and is not a current task plan.
+
 # Monorepo Migration Record
 
 **Status: migration executed after plan review and approval.** The existing FastAPI/RAG application now lives under `backend/`. Shared docs and Git metadata remain at the repository root. The Next.js frontend and root deployment configuration are intentionally not created.
@@ -70,4 +72,4 @@ The root `infrastructure/` Python adapter package was moved intact to `backend/i
 
 The reviewed plan was to capture a baseline, protect local config/runtime data, move the backend as a coherent application, preserve backend-root imports and paths, update scripts/docs, then validate from `backend/`. This sequence was followed without creating the frontend or implementing authentication.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md), [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md), and [PROGRESS.md](../progress/PROGRESS.md).
+See [ARCHITECTURE.md](../architecture/ARCHITECTURE.md), [BACKEND_ARCHITECTURE.md](../architecture/BACKEND_ARCHITECTURE.md), and [CURRENT_STATE.md](../progress/CURRENT_STATE.md).

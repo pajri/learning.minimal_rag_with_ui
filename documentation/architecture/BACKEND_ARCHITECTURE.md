@@ -4,7 +4,7 @@
 
 The current backend is a single FastAPI application. It already has recognizable hexagonal elements, but the domain/application split is incomplete: several domain services use LangChain `Document`, and FastAPI dependency wiring constructs infrastructure at module import. Authentication, PostgreSQL, KBs, sharing, and permission-scoped retrieval are absent.
 
-The Python application now lives under `backend/`; shared docs remain at root. The move and path-sensitive updates are recorded in [MONOREPO_MIGRATION_PLAN.md](MONOREPO_MIGRATION_PLAN.md).
+The Python application now lives under `backend/`; shared docs remain at root. The move and path-sensitive updates are recorded in [MONOREPO_MIGRATION_RECORD.md](../history/MONOREPO_MIGRATION_RECORD.md).
 
 ## Current structure (implemented)
 

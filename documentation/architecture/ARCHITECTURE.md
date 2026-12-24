@@ -63,11 +63,11 @@ These are target constraints, not claims about current behavior.
 
 ## Related documents
 
-- [Monorepo migration record](MONOREPO_MIGRATION_PLAN.md)
+- [Monorepo migration record](../history/MONOREPO_MIGRATION_RECORD.md)
 - [Domain model](DOMAIN_MODEL.md)
 - [Frontend architecture](FRONTEND_ARCHITECTURE.md)
 - [Backend architecture](BACKEND_ARCHITECTURE.md)
 - [ADR-001: KB and sharing](../decisions/ADR-001-kb-and-sharing.md)
 - [ADR-002: Authentication and sessions](../decisions/ADR-002-authentication-and-sessions.md)
 - [API contract](../api/API_CONTRACT.md)
-- [Progress](../progress/PROGRESS.md)
+- [Current project state](../progress/CURRENT_STATE.md)
