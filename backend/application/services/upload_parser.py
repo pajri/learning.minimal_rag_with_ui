@@ -6,15 +6,16 @@ import uuid
 from pathlib import Path
 
 from docx import Document as WordDocument
-from fastapi import HTTPException, UploadFile, status
 from langchain_core.documents import Document
 from pypdf import PdfReader
 
 
-async def parse_upload(file: UploadFile) -> Document:
-    filename = Path(file.filename or "upload").name
+def parse_upload(filename: str, content: bytes) -> Document:
+    """Extract text from one uploaded file without depending on the HTTP layer."""
+    filename = Path(filename or "upload").name
     extension = Path(filename).suffix.lower()
-    content = await file.read()
+    if extension not in {".pdf", ".docx", ".json", ".txt"}:
+        raise ValueError(f"Unsupported file type for {filename}. Use PDF, DOCX, JSON, or TXT.")
 
     try:
         if extension == ".pdf":
@@ -27,24 +28,11 @@ async def parse_upload(file: UploadFile) -> Document:
         elif extension == ".json":
             value = json.loads(content.decode("utf-8-sig"))
             text = json.dumps(value, ensure_ascii=False, indent=2)
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Unsupported file type for {filename}. Use PDF, DOCX, JSON, or TXT.",
-            )
-    except HTTPException:
-        raise
     except Exception as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Could not read {filename}: {exc}",
-        ) from exc
+        raise ValueError(f"Could not read {filename}: {exc}") from exc
 
     if not text.strip():
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"No extractable text found in {filename}.",
-        )
+        raise ValueError(f"No extractable text found in {filename}.")
     return Document(
         page_content=text,
         metadata={"id": str(uuid.uuid4()), "source": filename},

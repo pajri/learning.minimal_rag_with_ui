@@ -5,10 +5,10 @@
 
 | Step | Outcome | Status |
 |---|---|---|
-| 1. General RAG UI | Next.js workspace for upload and chat | In Progress — lint, typecheck, tests, and build pass; browser visual/integration check remains |
-| 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | In Progress — source and unit tests pass; API runtime/integration awaits `python-multipart` and `pypdf` in the active environment |
+| 1. General RAG UI | Next.js workspace for upload and chat | Completed — lint, typecheck, tests, and production build pass; browser integration is tracked in step 4 |
+| 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | In Progress — source and unit tests pass; API integration awaits the full backend environment and locally available Hugging Face model weights |
 | 3. RAG chat | Ask over the indexed corpus and display answer/source chunks | In Progress — existing `/ask` UI and API; end-to-end browser flow unverified |
-| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | In Progress — frontend lint, typecheck, tests, build, backend unit tests, and compile check pass; live API/browser flow remains |
+| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | In Progress — frontend checks, 9 backend tests, and compile check pass; live API/browser flow awaits backend model availability |
 
 ## Exit criteria
 

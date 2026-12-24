@@ -6,8 +6,9 @@ FastAPI's dependency-injection system (see :mod:`api.dependencies`).
 
 import logging
 
-from fastapi import APIRouter, Depends, File, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from api import constants
 from api.dependencies import (
@@ -38,7 +39,18 @@ async def ingest_upload(
             content={"success": False, "message": "Upload at least one file."},
         )
     # Parse the complete batch before the service replaces existing vectors.
-    documents = [await parse_upload(file) for file in files]
+    documents = []
+    for file in files:
+        content = await file.read()
+        try:
+            document = await run_in_threadpool(
+                parse_upload, file.filename or "upload", content
+            )
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+            ) from exc
+        documents.append(document)
     result = ingestion_service.ingest_documents(documents)
     return ApiResponse(
         success=True,

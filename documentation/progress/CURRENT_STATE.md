@@ -13,8 +13,9 @@
 ## Remaining verification
 
 - Browser integration and visual review remain unverified.
-- `python-multipart` and `pypdf` are not present in the active Python interpreter; all three upload parser dependencies are declared in `backend/requirements.txt`. The backend API cannot be imported or exercised here until those requirements are installed in the intended environment.
+- `python-multipart`, `pypdf`, and `langchain-huggingface` are absent from the active global interpreter. They were installed only into a temporary directory for parser/unit verification; the repository and global Python environment were not changed.
 - No live upload-to-Chroma-to-ask check has been performed.
+- API startup was attempted with temporary upload dependencies and Chroma pointed to a fresh temporary path. Startup reached Hugging Face embedding initialization, then failed because it could not fetch `BAAI/bge-small-en-v1.5` model files from `huggingface.co` under the current network restrictions.
 - Backend imports take a long time in this global Python environment because `langchain_text_splitters` imports NLTK/SciPy, Transformers, PyTorch, and TensorFlow. Setting `USE_TF=0` avoids the TensorFlow branch; first import remains slow. This is an environment startup cost, not a failing test.
 
 ## Known limitations
@@ -34,7 +35,8 @@
 - `npm test` from `frontend/`: 4 passed.
 - `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
 - `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
-- From `backend/`, `$env:MPLCONFIGDIR = Join-Path $env:TEMP 'rag-mpl-cache'; $env:USE_TF = '0'; python -m unittest discover -s tests -v`: 3 passed (CORS and 2 upload-ingestion tests).
+- Backend full suite: `python -m unittest discover -s tests -v` passed, 9 tests (CORS, ingestion replacement, and upload parser). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
+- `python .\tests\test_upload_parser.py -v` from `backend/`: 6 passed.
 
 ## Immediate checkpoint
 

@@ -13,7 +13,7 @@ Responses use the generic `ApiResponse` envelope (`success`, `message`, optional
 
 ## Frontend integration
 
-The Next.js UI calls FastAPI directly. Set `NEXT_PUBLIC_RAG_API_URL` to the API base URL. CORS allows the exact `FRONTEND_ORIGIN` (default `http://localhost:3000`) without credentials. The new upload route requires `python-multipart`, `pypdf`, and `python-docx` from `backend/requirements.txt`.
+The Next.js UI calls FastAPI directly. Set `NEXT_PUBLIC_RAG_API_URL` to the API base URL. CORS allows the exact `FRONTEND_ORIGIN` (default `http://localhost:3000`) without credentials. The upload route requires `python-multipart`, `pypdf`, and `python-docx` from `backend/requirements.txt`. The parser accepts a filename and bytes and raises `ValueError` for unsupported, unreadable, or textless files; the HTTP route maps these errors to 400.
 
 ## Limitations
 

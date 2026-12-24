@@ -9,7 +9,7 @@ The FastAPI application under `backend/` is organized into:
 - `domain/`: pipeline steps, services, and ports.
 - `infrastructure/`: ChromaDB, embedding, LLM, reranking, and filtering adapters.
 
-The upload route parses files into LangChain `Document` values, then the ingestion service chunks and replaces the current document corpus in ChromaDB. The existing question-mapping collection is cleared during upload. `/ask` continues to use the existing RAG pipeline.
+The upload route reads each multipart file, runs text extraction in Starlette's thread pool, and maps parser errors to HTTP 400. The application parser accepts only filename and bytes and returns a LangChain `Document`; it has no FastAPI dependency. The ingestion service chunks and replaces the current document corpus in ChromaDB. The existing question-mapping collection is cleared during upload. `/ask` continues to use the existing RAG pipeline.
 
 ## Constraints and limitations
 
