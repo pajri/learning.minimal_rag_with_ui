@@ -1,30 +1,18 @@
 # Session Handoff
 
-**Prepared:** 2026-12-24  
-**Purpose:** Resume the current project work in a fresh ChatGPT, Codex, or Claude Code session.
+**Prepared:** 2026-12-24
 
-## Resume instruction
+## Resume point
 
-Resume the active phase and status recorded in [`ROADMAP.md`](../ROADMAP.md). The current checkpoint is recorded in [`CURRENT_STATE.md`](CURRENT_STATE.md), and the ordered work is in [`NEXT_STEPS.md`](NEXT_STEPS.md).
+The active goal is the CV/project portfolio MVP in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md). The repository has a working FastAPI RAG backend but no Next.js frontend.
 
-**Immediate task:** Start Phase 2 Workstream A, item 1 in `NEXT_STEPS.md`: discuss who owns a Knowledge Base and whether ownership can be transferred.
+**Next task:** Create the Next.js frontend foundation and responsive portfolio page shell, following [NEXT_STEPS.md](NEXT_STEPS.md).
 
-## Read before continuing
+## Read first
 
-1. Repository-root `AGENTS.md` — permanent rules and required reading order.
-2. `PROJECT_CONTEXT.md` — product and repository context.
-3. `ROADMAP.md` — authoritative phase and exit criteria.
-4. `progress/CURRENT_STATE.md` — verified implementation facts and limitations.
-5. `progress/NEXT_STEPS.md` — detailed task list and first task.
-6. `decisions/ADR-001-kb-and-sharing.md` — current KB/sharing direction and unresolved questions.
-7. `architecture/DOMAIN_MODEL.md` and `architecture/BACKEND_ARCHITECTURE.md` — relevant design context.
+1. Root `AGENTS.md`.
+2. `PROJECT_CONTEXT.md` and `ROADMAP.md`.
+3. `progress/CURRENT_STATE.md` and `progress/NEXT_STEPS.md`.
+4. `api/API_CONTRACT.md` before connecting frontend requests.
 
-## Instructions for the immediate task
-
-- Do not implement application features or modify application source code during this design discussion.
-- Do not invent KB ownership or sharing policy. Present viable options, explain trade-offs, and ask the project owner to choose.
-- Update ADR-001 only after the project owner makes a decision.
-- After the task, update `CURRENT_STATE.md`, `NEXT_STEPS.md`, and this handoff with verified results and the next resume point.
-- Do not start Phase 3 until Phase 2 exit criteria are verified and the project owner explicitly approves the transition.
-
-This file is a session pointer, not a second copy of project status or the task backlog. If it conflicts with `ROADMAP.md`, `CURRENT_STATE.md`, or `NEXT_STEPS.md`, those source-of-truth documents take precedence; then refresh this handoff.
+The multi-user KB, authentication, PostgreSQL, and sharing documents are deferred future direction. Do not implement them as part of the MVP.

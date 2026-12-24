@@ -1,19 +1,16 @@
-# RAG Project Monorepo
+# CV Portfolio RAG MVP
 
-A Retrieval-Augmented Generation service with a separate backend application and shared project documentation. The backend is FastAPI with ChromaDB, reranking, LLM answer generation, and input/output filtering. The monorepo layout is in place; the Next.js frontend has not been created.
+A public CV and project portfolio with a RAG assistant that answers questions about the portfolio owner's experience. The repository currently contains the FastAPI RAG backend; the Next.js frontend is planned and has not been created.
 
-## Repository structure
+## Repository
 
-- `backend/`: existing FastAPI/RAG application, retaining its Hexagonal Architecture (`api/`, `application/`, `domain/`, and Python adapter package `infrastructure/`). Supporting assets and backend-specific setup live here too.
-- `documentation/`: shared architecture, decisions, API contract, diagrams, and progress.
-- `frontend/`: planned independent Next.js application; not created yet.
-- root `infrastructure/`: reserved for future deployment configuration; not created yet.
+- `backend/`: current FastAPI application and RAG pipeline.
+- `frontend/`: planned Next.js portfolio and chat UI.
+- `documentation/`: project context, current API, architecture, and short MVP roadmap.
 
-See [the monorepo migration record](documentation/history/MONOREPO_MIGRATION_RECORD.md) for historical migration details and [AGENTS.md](AGENTS.md) for repository and LLM working instructions. Start with [PROJECT_CONTEXT.md](documentation/PROJECT_CONTEXT.md), [ROADMAP.md](documentation/ROADMAP.md), and [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md) for project context and status.
+## Run the backend
 
-## Backend setup
-
-From the repository root:
+Install dependencies and prepare local configuration:
 
 ```powershell
 python -m venv .venv
@@ -22,21 +19,17 @@ pip install -r backend/requirements.txt
 Copy-Item backend/.env.example backend/.env
 ```
 
-Configure provider credentials in `backend/.env`, then run the backend from its application directory:
+Set the required provider configuration in `backend/.env`, then start from the backend directory:
 
 ```powershell
 Set-Location backend
 uvicorn api.main:app --reload
 ```
 
-The equivalent launcher is `backend/run.bat`. Open `http://localhost:8000/docs` for Swagger UI. The process working directory is intentionally `backend/` so Python imports, `.env`, datasets, and relative Chroma persistence resolve consistently.
+Open `http://localhost:8000/docs`. Load the configured sample data with `POST /ingest_file`, then ask a question with `POST /ask`.
 
-Run `POST /ingest_file` before `POST /ask` to load sample data. Ingestion currently clears both Chroma collections; preserve this behavior during structure changes and redesign it separately. Current routes and limitations are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md), and verified implementation status is in [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md).
+## MVP scope
 
-## Current limitations
+The planned frontend will show the CV/projects and call FastAPI `/ask` directly. The MVP uses the existing single-corpus ingestion model. Accounts, PostgreSQL, KB sharing, and multi-user authorization are deferred.
 
-- There is no Next.js application, PostgreSQL integration, authentication, or permission-aware retrieval yet.
-- ChromaDB data is runtime state and must not be committed. `.env` files are local configuration and must not be committed; example templates remain tracked.
-- The research notebook references legacy `app.*` modules absent from the backend source and should be treated as legacy until those imports are resolved.
-
-Start with [ARCHITECTURE.md](documentation/architecture/ARCHITECTURE.md) for current architecture and agreed target decisions.
+See [PROJECT_CONTEXT.md](documentation/PROJECT_CONTEXT.md), [ROADMAP.md](documentation/ROADMAP.md), and [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md). Current route details are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md).

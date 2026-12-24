@@ -2,25 +2,13 @@
 
 ## Status
 
-**Not implemented in this repository.** No Next.js package, frontend source tree, build configuration, or browser auth flow is present. The following records the agreed boundary and requirements; it is not a detailed UI design.
+Next.js is the selected MVP frontend, but no frontend source or package configuration exists yet.
 
-## Agreed boundary
+## MVP responsibilities
 
-- Next.js is a separate application from FastAPI.
-- The browser/Next.js frontend calls FastAPI directly.
-- FastAPI owns authentication and authorization. The frontend may present auth and sharing workflows, but it is not an authorization authority.
-- Access JWTs are short-lived and held in browser memory.
-- Refresh tokens are sent/stored through HTTP-only secure cookies and are not readable by client JavaScript.
+- Present the portfolio owner's profile, CV, and selected projects.
+- Provide a visitor-facing RAG chat over the portfolio knowledge corpus.
+- Call FastAPI `/ask` directly and show the returned answer and source chunks.
+- Handle loading, empty, and API-error states.
 
-## Proposed frontend responsibilities
-
-- Present public registration and sign-in flows.
-- Present KB and document workflows once their API contracts and permissions are implemented.
-- Attach the in-memory access token to protected API calls; handle access-token expiry through the refresh flow and clear in-memory auth on logout/session expiry.
-- Treat API authorization responses as authoritative and avoid displaying data the API did not return.
-
-These behaviors require implementation. Exact state-management library, routing, UI components, error UX, refresh concurrency handling, and deployment topology are open.
-
-## Browser/API integration questions
-
-Direct browser-to-FastAPI calls require an agreed production origin and CORS policy. Because refresh uses a cookie while the access token is explicit, define cookie `SameSite`, `Secure`, path/domain, CSRF protection for cookie-authenticated endpoints, and credentialed CORS behavior together. Those details are not specified yet. See [ADR-002](../decisions/ADR-002-authentication-and-sessions.md).
+Keep the frontend independent from `backend/`. Authentication, session management, KB administration, and sharing screens are out of scope for this MVP.
