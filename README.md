@@ -1,16 +1,16 @@
-# CV Portfolio RAG MVP
+# Single-Corpus Document RAG MVP
 
-A public CV and project portfolio with a RAG assistant that answers questions about the portfolio owner's experience. The repository contains the FastAPI backend and an initial Next.js portfolio page shell.
+A general document RAG application: upload PDF, DOCX, JSON, or TXT files on any topic, index them in one ChromaDB corpus, and chat with answers grounded in retrieved source material.
 
 ## Repository
 
-- `backend/`: current FastAPI application and RAG pipeline.
-- `frontend/`: Next.js portfolio page shell; dependencies and RAG chat integration are not yet verified.
-- `documentation/`: project context, current API, architecture, and short MVP roadmap.
+- `backend/`: FastAPI API and RAG pipeline.
+- `frontend/`: Next.js workspace with Chat and Upload context views.
+- `documentation/`: project context, architecture, API contract, roadmap, and progress checkpoint.
 
 ## Run the backend
 
-Install dependencies and prepare local configuration:
+From the repository root, create an environment and install requirements:
 
 ```powershell
 python -m venv .venv
@@ -19,21 +19,26 @@ pip install -r backend/requirements.txt
 Copy-Item backend/.env.example backend/.env
 ```
 
-Set the required provider configuration in `backend/.env`, then start from the backend directory:
+Set provider configuration in `backend/.env`, then start the API:
 
 ```powershell
 Set-Location backend
 uvicorn api.main:app --reload
 ```
 
-Open `http://localhost:8000/docs`. Load the configured sample data with `POST /ingest_file`, then ask a question with `POST /ask`.
-
-## MVP scope
-
-The planned frontend will show the CV/projects and call FastAPI `/ask` directly. The MVP uses the existing single-corpus ingestion model. Accounts, PostgreSQL, KB sharing, and multi-user authorization are deferred.
-
-See [PROJECT_CONTEXT.md](documentation/PROJECT_CONTEXT.md), [ROADMAP.md](documentation/ROADMAP.md), and [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md). Current route details are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md).
+Open `http://localhost:8000/docs`. The frontend defaults to API URL `http://localhost:8000`; set `FRONTEND_ORIGIN` if the frontend origin differs from `http://localhost:3000`.
 
 ## Run the frontend
 
-Use Node.js 20.9 or newer. From `frontend/`, run `npm install`, then `npm run dev` and open `http://localhost:3000`. The app dependencies have not yet been installed in this workspace.
+Use Node.js 20.9 or newer. From `frontend/`, install dependencies and start Next.js:
+
+```powershell
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Uploading a batch replaces the current corpus. Scanned PDFs without an embedded text layer and legacy `.doc` files are not supported.
+
+## Scope
+
+The MVP has one local corpus and no accounts, authentication, PostgreSQL, KB sharing, or multi-user permissions. See [PROJECT_CONTEXT.md](documentation/PROJECT_CONTEXT.md), [ROADMAP.md](documentation/ROADMAP.md), [CURRENT_STATE.md](documentation/progress/CURRENT_STATE.md), and [API_CONTRACT.md](documentation/api/API_CONTRACT.md).

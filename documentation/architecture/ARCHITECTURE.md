@@ -1,28 +1,23 @@
 # Architecture Overview
 
-## Current system
+## System
 
-The repository currently contains a FastAPI RAG backend under `backend/`. There is no frontend. FastAPI routes are in `api/`, application orchestration is in `application/`, pipeline logic and ports are in `domain/`, and vendor/storage adapters are in `infrastructure/`.
-
-The current flow is:
+The repository has a separate Next.js frontend and FastAPI backend. The UI provides Chat and Upload context views for a general, single-corpus document RAG MVP.
 
 ```text
-POST /ingest or /ingest_file → chunk and store data in ChromaDB
-POST /ask → filter input → expand query → retrieve chunks → filter/deduplicate → rerank
-         → build prompt → call Ollama → filter output → return answer and sources
+PDF / DOCX / JSON / TXT upload
+  → Next.js multipart request → FastAPI extraction → chunking → ChromaDB
+  → Next.js question request → FastAPI filters → retrieval → reranking
+  → Ollama generation → answer and source chunks
 ```
 
-## MVP target
+FastAPI routes live in `backend/api/`, use-case orchestration in `backend/application/`, pipeline logic and ports in `backend/domain/`, and vendor/storage adapters in `backend/infrastructure/`. The upload route parses the entire batch before clearing and replacing the existing document corpus.
 
-Add a separate Next.js portfolio frontend. It presents CV/project content and sends visitor questions directly to FastAPI `/ask`. FastAPI remains the RAG API and ChromaDB remains the current vector store.
+## Constraints
 
-Keep the MVP on the existing single-corpus model. No account system, PostgreSQL, KB sharing, or per-user authorization is required.
-
-## Design constraints
-
-- Keep frontend and backend separate.
-- Keep HTTP handling in `api/`, use-case orchestration in `application/`, pipeline/ports in `domain/`, and external adapters in `infrastructure/`.
-- Show source chunks returned by the backend so answers can be inspected.
-- Do not present deferred multi-user designs as current MVP requirements or implementation.
+- Keep frontend and backend independent; the browser calls FastAPI directly.
+- Show source chunks returned by the backend.
+- The MVP has one corpus. No accounts, PostgreSQL, sharing, or permission-aware retrieval.
+- Architecture docs describe boundaries; source and verification determine implementation status.
 
 See [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md), [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md), and [API_CONTRACT.md](../api/API_CONTRACT.md).

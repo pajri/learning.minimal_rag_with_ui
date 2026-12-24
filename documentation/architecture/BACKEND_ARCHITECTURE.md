@@ -2,17 +2,15 @@
 
 ## Current implementation
 
-The backend is a FastAPI application under `backend/` with four main packages:
+The FastAPI application under `backend/` is organized into:
 
-- `api/`: routes, schemas, and dependency wiring.
-- `application/`: ingestion and RAG orchestration services.
-- `domain/`: pipeline steps, context, services, and ports.
+- `api/`: HTTP routes, schemas, and dependency wiring.
+- `application/`: ingestion and RAG orchestration, including upload text extraction.
+- `domain/`: pipeline steps, services, and ports.
 - `infrastructure/`: ChromaDB, embedding, LLM, reranking, and filtering adapters.
 
-The current API wiring uses ChromaDB, Hugging Face embeddings, Ollama generation, cross-encoder reranking, and filtering adapters. Resources are constructed at module import time.
+The upload route parses files into LangChain `Document` values, then the ingestion service chunks and replaces the current document corpus in ChromaDB. The existing question-mapping collection is cleared during upload. `/ask` continues to use the existing RAG pipeline.
 
-## MVP direction
+## Constraints and limitations
 
-Keep the current backend and its single-corpus flow. The Next.js frontend calls `/ask` directly. Avoid adding PostgreSQL, user/session infrastructure, or authorization layers for the portfolio MVP.
-
-Ingestion currently deletes both Chroma collections before loading. Keep this limitation visible; it is not a multi-user or incremental-ingestion design. If the MVP needs reliable content updates, define that concrete need before changing ingestion behavior.
+Resources are constructed at module import time. Uploading a new batch replaces the single corpus; incremental update and OCR are not implemented. Keep the backend single-corpus and avoid auth, account/session infrastructure, PostgreSQL, and authorization layers within this MVP.

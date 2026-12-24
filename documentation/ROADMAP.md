@@ -1,27 +1,19 @@
 # MVP Roadmap
 
 **Last reviewed:** 2026-12-24  
-**Current status:** Portfolio UI is in progress; frontend source is present but dependency installation and build are unverified.
-
-## Goal
-
-Deliver a public CV/project portfolio with a RAG chat about the portfolio owner's experience. Keep FastAPI and its existing single-corpus RAG flow. Add a separate Next.js frontend. Multi-user accounts, KB sharing, PostgreSQL, and permission-aware retrieval are outside this MVP.
-
-## Small implementation steps
+**Current phase:** Single-corpus upload, indexing, and chat MVP
 
 | Step | Outcome | Status |
 |---|---|---|
-| 1. Portfolio UI | Responsive Next.js page shell for profile, CV, and selected projects | In Progress — source added; build unverified |
-| 2. RAG chat | Browser chat calls FastAPI `/ask`, shows answers and returned sources, and handles API errors | Not Started |
-| 3. Portfolio knowledge data | Prepare and ingest the owner's CV/project content using the existing single-corpus flow | Not Started |
-| 4. MVP verification | Check the main portfolio and chat flows, document setup, and known limits | Not Started |
-| 5. Publish demo | Choose a simple hosting setup and publish the portfolio and API | Not Started |
+| 1. General RAG UI | Next.js workspace for upload and chat | In Progress — lint, typecheck, tests, and build pass; browser visual/integration check remains |
+| 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | In Progress — API and UI source added; backend dependencies and integration unverified |
+| 3. RAG chat | Ask over the indexed corpus and display answer/source chunks | In Progress — existing `/ask` UI and API; end-to-end browser flow unverified |
+| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | Not Started |
 
-## Completion target
+## Exit criteria
 
-- Visitors can browse the portfolio on desktop and mobile.
-- Visitors can ask questions about the portfolio and see answers with source material.
-- Setup and configuration are documented, and known limitations are visible.
-- The existing backend behavior is accurately described; no multi-user capability is implied.
+- A user can upload supported files, see indexing completion, and ask questions about the indexed material.
+- The UI explains that a new batch replaces the current corpus.
+- Setup and known limitations are documented, and checks are reported accurately.
 
-Review this roadmap when scope changes. Do not add enterprise account, sharing, or operations work unless the MVP goal changes.
+Do not start multi-user, auth, database, or sharing work within this MVP.

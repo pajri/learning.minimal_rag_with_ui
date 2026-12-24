@@ -28,6 +28,27 @@ class IngestionService:
         self._chunk_store = chunk_store
         self._question_store = question_store
 
+    def ingest_documents(self, documents: list[Document]) -> IngestionResult:
+        """Replace the single document corpus with already-extracted documents."""
+        if not documents:
+            raise ValueError("At least one non-empty document is required.")
+
+        chunked = chunk_docs(documents)
+        if not chunked:
+            raise ValueError("The uploaded documents contain no indexable text.")
+
+        # Prepare/chunk before clearing the current corpus so invalid uploads
+        # cannot erase it. The active MVP stores document chunks only.
+        self._chunk_store.delete_all()
+        self._question_store.delete_all()
+        self._chunk_store.add_documents(
+            chunked,
+            ids=[doc.metadata["chunk_id"] for doc in chunked],
+        )
+        return IngestionResult(
+            num_documents=len(documents), num_questions=0, num_chunks=len(chunked)
+        )
+
     # ------------------------------------------------------------------
     def ingest_from_json_payloads(
         self,

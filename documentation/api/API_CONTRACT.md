@@ -1,21 +1,24 @@
 # API Contract
 
-This file describes routes found in the current backend source. It does not define a future multi-user API.
+Current backend routes are defined in `backend/api/routes.py`.
 
 | Method and path | Request | Current behavior |
 |---|---|---|
 | `POST /ingest` | Optional `document` and `question` strings containing serialized JSON | Clears both Chroma collections, then parses and loads supplied data. Returns document, question, and chunk counts. |
-| `POST /ingest_file` | No body | Clears both collections and loads configured local dataset files. Returns ingestion counts. |
-| `POST /ask` | `{ "question": string }` | Applies filters and runs the RAG pipeline. Returns an answer and source documents when available. Rejected input returns HTTP 400; other documented response branches return HTTP 200. |
+| `POST /ingest_file` | No body | Clears both collections and loads configured local dataset files. |
+| `POST /ingest_upload` | Multipart form with one or more `files` | Extracts PDF, DOCX, JSON, or TXT text, then replaces the single document corpus. Returns document/chunk counts and filenames. Invalid or empty text returns HTTP 400. |
+| `POST /ask` | `{ "question": string }` | Applies filters and runs RAG. Returns an answer and source documents when available; rejected input returns HTTP 400. |
 
-Responses use the generic `ApiResponse` envelope (`success`, `message`, optional `data`, optional `error`). Routes do not declare explicit response models. See `backend/api/routes.py` and the schemas under `backend/api/schemas/` for source details.
+Responses use the generic `ApiResponse` envelope (`success`, `message`, optional `data`, optional `error`), except FastAPI validation/errors. `/ingest_upload` returns filename/count fields in `data`. It has no authentication or authorization.
 
-## MVP frontend integration
+## Frontend integration
 
-The portfolio chat can call `POST /ask` directly and display the returned answer and source documents. There is no authentication or authorization in the current API. Do not send secrets from the browser.
+The Next.js UI calls FastAPI directly. Set `NEXT_PUBLIC_RAG_API_URL` to the API base URL. CORS allows the exact `FRONTEND_ORIGIN` (default `http://localhost:3000`) without credentials. The new upload route requires `python-multipart`, `pypdf`, and `python-docx` from `backend/requirements.txt`.
 
-## Known limitations
+## Limitations
 
-- Ingestion clears both collections and is intended for the current single-corpus workflow.
-- The API has no authentication, KB scope, or permission checks.
-- Malformed input and infrastructure failure contracts are not fully formalized.
+- Each ingestion replaces the corpus; this endpoint does not append.
+- Scanned/image-only PDFs may produce no text because OCR is not implemented.
+- Legacy `.doc` files are not supported; Word upload means `.docx`.
+- JSON files are indexed as formatted JSON text; there is no schema-specific extraction.
+- Upload size limits, authentication, and permission checks are not implemented.

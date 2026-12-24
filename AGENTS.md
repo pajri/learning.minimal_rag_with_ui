@@ -5,7 +5,7 @@ These instructions apply to Codex, Claude Code, and other coding agents working 
 ## 1. Repository boundaries
 
 - The monorepo migration is complete. The existing FastAPI/RAG application is under `backend/`; shared documentation is under root `documentation/`.
-- The active product goal is a public CV/project portfolio MVP with a RAG assistant over the existing single corpus. The frontend is an independent Next.js application; the project owner has requested its implementation.
+- The active product goal is a general document RAG MVP: an independent Next.js UI for uploading PDF, DOCX, JSON, and TXT files on any topic, indexing them through FastAPI, and chatting over one corpus.
 - Keep the MVP small: do not add accounts, authentication, PostgreSQL, KB sharing, or multi-user authorization unless the project owner explicitly changes the product scope. Earlier multi-user ADRs are deferred and are not active MVP requirements.
 - Root `infrastructure/` is reserved for future deployment/operations configuration. The Python adapter package is `backend/infrastructure/`.
 - Preserve the backend's Hexagonal Architecture: HTTP adapters in `backend/api/`, use cases and DTOs in `backend/application/`, business/pipeline logic and ports in `backend/domain/`, and vendor/storage adapters in `backend/infrastructure/`.
@@ -102,12 +102,12 @@ Never use Accepted as a synonym for Implemented. Never mark work complete based 
 
 ## 10. MVP scope control
 
-Keep implementation within the CV/project portfolio MVP in `PROJECT_CONTEXT.md` and `ROADMAP.md`. Do not restore deferred multi-user scope or add enterprise infrastructure without an explicit project-owner request. When the owner changes MVP scope, update `PROJECT_CONTEXT.md`, `ROADMAP.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`, and `HANDOFF.md` together.
+Keep implementation within the general document RAG MVP in `PROJECT_CONTEXT.md` and `ROADMAP.md`. Do not restore deferred multi-user scope or add enterprise infrastructure without an explicit project-owner request. When the owner changes MVP scope, update `PROJECT_CONTEXT.md`, `ROADMAP.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`, and `HANDOFF.md` together.
 
 ## 11. Scope and safety
 
 - For documentation-only tasks, do not modify application source code.
 - Do not implement product features unless explicitly requested and authorized.
 - Do not change an accepted ADR without discussing the change with the project owner and recording its rationale.
-- Keep unprovided CV, employment, education, and contact details as editable placeholders; do not invent personal facts.
+- Do not invent document content, personal details, or user-facing product claims that the owner has not provided.
 - Do not describe target/proposed behavior as current implementation.

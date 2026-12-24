@@ -6,7 +6,7 @@ FastAPI's dependency-injection system (see :mod:`api.dependencies`).
 
 import logging
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, File, UploadFile, status
 from fastapi.responses import JSONResponse
 
 from api import constants
@@ -20,9 +20,35 @@ from application.dto.filtering_dto import FilterDecision
 from application.services.filtering_service import FilteringService
 from application.services.ingestion_service import IngestionService
 from application.services.rag_service import RagService
+from application.services.upload_parser import parse_upload
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
+
+
+@router.post("/ingest_upload")
+async def ingest_upload(
+    files: list[UploadFile] = File(...),
+    ingestion_service: IngestionService = Depends(get_ingestion_service),
+):
+    """Replace the single corpus with text extracted from uploaded files."""
+    if not files:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"success": False, "message": "Upload at least one file."},
+        )
+    # Parse the complete batch before the service replaces existing vectors.
+    documents = [await parse_upload(file) for file in files]
+    result = ingestion_service.ingest_documents(documents)
+    return ApiResponse(
+        success=True,
+        message=constants.INGESTION_COMPLETED_MESSAGE,
+        data={
+            "num_documents": result.num_documents,
+            "num_chunks": result.num_chunks,
+            "files": [doc.metadata["source"] for doc in documents],
+        },
+    )
 
 
 # ---------------------------------------------------------------------------

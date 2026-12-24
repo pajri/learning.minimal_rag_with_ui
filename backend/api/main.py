@@ -3,7 +3,9 @@ import logging
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
+from api.cors import add_frontend_cors
 from api.routes import router
+from infrastructure.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -19,4 +21,5 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+add_frontend_cors(app, settings.frontend_origin)
 app.include_router(router)

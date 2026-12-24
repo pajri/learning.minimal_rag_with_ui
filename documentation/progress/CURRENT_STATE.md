@@ -2,37 +2,39 @@
 
 **Checkpoint:** 2026-12-24
 
-## Implemented
+## Implemented in source
 
-- FastAPI backend under `backend/`, organized into `api/`, `application/`, `domain/`, and `infrastructure/` packages.
-- `POST /ingest` and `POST /ingest_file` load document and question-mapping data into ChromaDB.
-- `POST /ask` runs the existing RAG pipeline and returns an answer with source chunks.
-- Ollama generation, Hugging Face embeddings, ChromaDB, cross-encoder reranking, and input/output filtering are wired in the current API composition.
+- FastAPI RAG backend with `/ingest`, `/ingest_file`, and `/ask`; ChromaDB document and question collections; existing filter, retrieval, reranking, and generation pipeline.
+- Exact-origin frontend CORS configuration.
+- Next.js general RAG workspace with Chat and Upload context tabs.
+- `/ingest_upload` accepts multiple PDF, DOCX, JSON, or TXT files, extracts text, chunks the documents, clears the current corpus, and writes the new chunks. Frontend reports selection, progress, errors, and counts.
+- Upload ingestion tests have been added for replacement/counts and rejection of an empty batch without deleting existing vectors. Frontend Node tests cover workspace/upload wiring and API answer parsing.
 
-## In progress
+## Not yet verified
 
-- A responsive Next.js App Router portfolio page shell is present under `frontend/`. Profile/CV details are explicit placeholders; the featured project description reflects the current RAG backend.
-- A small Node built-in test suite covers navigation anchors and required portfolio content fields.
+- Frontend lint, TypeScript check, production build, and Node tests have passed. Browser integration and visual review remain unverified.
+- `python-multipart` and `pypdf` were not present in the active Python interpreter at inspection time; they and `python-docx` are now declared in `backend/requirements.txt`. Backend tests and API import need to be run in the intended environment after dependency installation.
+- No live upload-to-Chroma-to-ask check has been performed.
+- Backend test execution did not complete: `python -m unittest discover -s tests -v` remained in import/startup without output and was stopped; direct test invocation encountered a global `tests` package collision, and a corrected direct run loaded TensorFlow then was stopped after prolonged initialization. The cause of the slow import is not isolated.
 
-## Not implemented
+## Known limitations
 
-- Finalized personal CV/project content and portfolio-specific ingestion data.
-- Browser chat integration with `/ask`.
-- PostgreSQL, user accounts, authentication, KBs, sharing, and permission-aware retrieval. These are outside the MVP scope.
+- Upload replaces the single document corpus and clears the question-mapping collection; it is not an append operation.
+- Scanned PDFs may have no extractable text; OCR is not implemented. Legacy `.doc` is unsupported. JSON is indexed as formatted text.
+- Upload size limits, auth, and permission controls are not implemented.
+- Whether to support legacy `.doc` files in addition to `.docx` remains open; current upload UI/API supports `.docx` only.
+- Backend dependencies are initialized at import time and can load heavyweight models. Existing RAG pipeline test coverage remains limited.
+- The legacy research notebook references absent `app.*` modules.
 
-## Known limits
+## Verification completed
 
-- Ingestion deletes both Chroma collections before loading; this is suitable only for the current single-corpus workflow.
-- Question mappings are ingested but not queried by the ask pipeline.
-- Dependencies are constructed at import time and may initialize heavyweight models during startup.
-- No backend automated test suite was found; earlier backend test discovery found zero tests. Full backend startup and end-to-end flows were not verified in the latest documentation review.
-- The research notebook uses legacy `app.*` imports that do not match the current package layout.
-- Frontend packages are declared, but install/build/lint/typecheck have not completed. `npm install` failed while fetching `@types/node` from `registry.npmjs.org` with `EACCES`; offline install reported npm cache access `EPERM` and missing cached registry entries. No lockfile was generated.
+- `node --test tests/*.test.mjs` from `frontend/`: 4 passed.
+- `npm run lint` from `frontend/`: passed.
+- `npm run typecheck` from `frontend/`: passed.
+- `npm test` from `frontend/`: 4 passed.
+- `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
+- `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
 
-## MVP verification plan
+## Immediate checkpoint
 
-Frontend content tests passed with `node --test tests/*.test.mjs` (3 tests). Once dependencies are available, run frontend lint, typecheck, and production build. For the MVP, also check portfolio navigation, chat request/response handling, source display, and API error states in the browser.
-
-## Source of status
-
-These implementation facts were recorded from the reviewed source snapshot and existing repository assessment. Check source and run appropriate checks before treating them as current verification. The accepted multi-user ADRs are deferred future direction, not evidence of implemented behavior.
+Source implementation is in progress, not declared complete. See [NEXT_STEPS.md](NEXT_STEPS.md) for required checks and end-to-end verification. The current task is to verify the general RAG UI and upload → index → chat flow.

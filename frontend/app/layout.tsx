@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CV & Project Portfolio",
-  description: "A portfolio of selected projects, experience, and ideas.",
+  title: "Document RAG Workspace",
+  description: "Upload documents, index a knowledge base, and chat with source-grounded answers.",
 };
 
 export default function RootLayout({

@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     language_model: str = "qwen2:0.5b"
 
+    # -- browser integration --------------------------------------------------
+    frontend_origin: str = "http://localhost:3000"
+
     # -- thresholds ------------------------------------------------------------
     # -- API keys --------------------------------------------------------------
     deepseek_api_key: str | None = None

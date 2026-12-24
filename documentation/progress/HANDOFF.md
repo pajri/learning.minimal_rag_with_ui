@@ -2,17 +2,8 @@
 
 **Prepared:** 2026-12-24
 
-## Resume point
+Resume the general document RAG MVP in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md). The current in-progress step adds a two-tab Next.js workspace (Chat / Upload context) and a FastAPI route for PDF, DOCX, JSON, and TXT files. Upload replaces the current single-corpus Chroma index.
 
-The active goal is the CV/project portfolio MVP in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md). The repository has a working FastAPI RAG backend and an initial Next.js App Router shell. Dependency installation and build are not verified.
+Read [ROADMAP.md](../ROADMAP.md), [CURRENT_STATE.md](CURRENT_STATE.md), and [NEXT_STEPS.md](NEXT_STEPS.md). Frontend lint, typecheck, tests, and production build have passed. Continue by resolving backend test/import setup, installing backend requirements in the intended environment, then verifying API startup and upload → indexing → chat. Legacy `.doc` support is still an open product detail; `.docx` is currently supported.
 
-**Next task:** Retry frontend dependency installation, then run lint, typecheck, and production build. See [NEXT_STEPS.md](NEXT_STEPS.md) for the exact sequence.
-
-## Read first
-
-1. Root `AGENTS.md`.
-2. `PROJECT_CONTEXT.md` and `ROADMAP.md`.
-3. `progress/CURRENT_STATE.md` and `progress/NEXT_STEPS.md`.
-4. `api/API_CONTRACT.md` before connecting frontend requests.
-
-The multi-user KB, authentication, PostgreSQL, and sharing documents are deferred future direction. Do not implement them as part of the MVP.
+Multi-user KBs, auth, PostgreSQL, and sharing remain outside MVP scope.
