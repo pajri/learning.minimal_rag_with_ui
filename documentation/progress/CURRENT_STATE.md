@@ -9,10 +9,14 @@
 - `POST /ask` runs the existing RAG pipeline and returns an answer with source chunks.
 - Ollama generation, Hugging Face embeddings, ChromaDB, cross-encoder reranking, and input/output filtering are wired in the current API composition.
 
+## In progress
+
+- A responsive Next.js App Router portfolio page shell is present under `frontend/`. Profile/CV details are explicit placeholders; the featured project description reflects the current RAG backend.
+- A small Node built-in test suite covers navigation anchors and required portfolio content fields.
+
 ## Not implemented
 
-- Next.js frontend and portfolio pages.
-- Portfolio-specific content and ingestion data.
+- Finalized personal CV/project content and portfolio-specific ingestion data.
 - Browser chat integration with `/ask`.
 - PostgreSQL, user accounts, authentication, KBs, sharing, and permission-aware retrieval. These are outside the MVP scope.
 
@@ -21,12 +25,13 @@
 - Ingestion deletes both Chroma collections before loading; this is suitable only for the current single-corpus workflow.
 - Question mappings are ingested but not queried by the ask pipeline.
 - Dependencies are constructed at import time and may initialize heavyweight models during startup.
-- No relevant automated test suite was present in the reviewed snapshot; earlier test discovery found zero tests. Full startup and end-to-end flows were not verified in the latest documentation review.
+- No backend automated test suite was found; earlier backend test discovery found zero tests. Full backend startup and end-to-end flows were not verified in the latest documentation review.
 - The research notebook uses legacy `app.*` imports that do not match the current package layout.
+- Frontend packages are declared, but install/build/lint/typecheck have not completed. `npm install` failed while fetching `@types/node` from `registry.npmjs.org` with `EACCES`; offline install reported npm cache access `EPERM` and missing cached registry entries. No lockfile was generated.
 
 ## MVP verification plan
 
-No relevant automated test suite was found in the reviewed snapshot. For the MVP, verify backend startup and ingestion, then check portfolio navigation, chat request/response handling, source display, and API error states in the browser. Add automated tests when there is a concrete frontend/backend test setup; do not count an empty test discovery as coverage.
+Frontend content tests passed with `node --test tests/*.test.mjs` (3 tests). Once dependencies are available, run frontend lint, typecheck, and production build. For the MVP, also check portfolio navigation, chat request/response handling, source display, and API error states in the browser.
 
 ## Source of status
 

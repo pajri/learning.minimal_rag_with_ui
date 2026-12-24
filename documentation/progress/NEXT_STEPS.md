@@ -2,13 +2,13 @@
 
 See [ROADMAP.md](../ROADMAP.md) for the MVP sequence and [CURRENT_STATE.md](CURRENT_STATE.md) for verified facts.
 
-## First task
+## Current task
 
-Create the Next.js frontend foundation and a responsive portfolio page shell. Keep the page content easy to replace with the owner's final CV and project details. Do not add authentication, PostgreSQL, KB management, or sharing.
+Finish verifying the Next.js portfolio shell. Dependency installation is currently blocked by npm registry/cache access; retry `npm install` in `frontend/`, then run lint, typecheck, and production build.
 
 ## After the page shell
 
-1. Add the CV and project sections using owner-provided content.
+1. Replace CV/profile placeholders with owner-provided content.
 2. Add a chat UI that calls the existing FastAPI `POST /ask` route directly.
 3. Display answer and source chunks; show clear loading and error states.
 4. Prepare portfolio knowledge data and ingest it through the existing backend workflow.

@@ -1,7 +1,7 @@
 # MVP Roadmap
 
 **Last reviewed:** 2026-12-24  
-**Current status:** MVP implementation not started; backend assessment is documented.
+**Current status:** Portfolio UI is in progress; frontend source is present but dependency installation and build are unverified.
 
 ## Goal
 
@@ -11,7 +11,7 @@ Deliver a public CV/project portfolio with a RAG chat about the portfolio owner'
 
 | Step | Outcome | Status |
 |---|---|---|
-| 1. Portfolio UI | Responsive Next.js pages for profile, CV, and selected projects | Not Started |
+| 1. Portfolio UI | Responsive Next.js page shell for profile, CV, and selected projects | In Progress — source added; build unverified |
 | 2. RAG chat | Browser chat calls FastAPI `/ask`, shows answers and returned sources, and handles API errors | Not Started |
 | 3. Portfolio knowledge data | Prepare and ingest the owner's CV/project content using the existing single-corpus flow | Not Started |
 | 4. MVP verification | Check the main portfolio and chat flows, document setup, and known limits | Not Started |

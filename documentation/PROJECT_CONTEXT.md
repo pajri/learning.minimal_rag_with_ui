@@ -18,7 +18,7 @@ The last item is a scope boundary for this MVP, not a claim that those features 
 ## Current repository
 
 - `backend/`: implemented FastAPI RAG service with ChromaDB, embeddings, reranking, filters, and LLM adapters.
-- `frontend/`: not created yet; Next.js is the chosen MVP frontend.
+- `frontend/`: initial Next.js App Router shell added; dependency installation and build remain unverified.
 - `documentation/`: project guidance, API notes, architecture, decisions, and progress.
 
 The backend currently exposes `POST /ingest`, `POST /ingest_file`, and `POST /ask`. Ingestion clears both Chroma collections. The question-mapping collection is populated but is not used by the ask pipeline. Retrieval has no user or permission scope.
@@ -33,7 +33,7 @@ Current RAG flow: input filtering → query expansion → Chroma chunk search �
 
 The backend dependencies are listed in `backend/requirements.txt`. The current stack includes FastAPI, LangChain, ChromaDB, Sentence Transformers/Hugging Face, Ollama, and Pydantic Settings. Backend settings load `backend/.env`; current settings include `BASE_DIR`, `CHROMA_PERSIST_DIR`, `EMBEDDING_MODEL`, `LANGUAGE_MODEL`, `DEEPSEEK_API_KEY`, and `OPENAI_API_KEY`. The tracked `backend/.env.example` provides placeholder API key entries. Keep real credentials in the untracked local `.env`.
 
-There is no frontend dependency manifest yet. The Next.js stack and exact UI libraries remain to be selected when the frontend is started.
+The frontend dependency manifest selects Next.js, React, TypeScript, and ESLint. Styling uses local CSS and system fonts; no UI component library is added.
 
 ## Deferred direction
 

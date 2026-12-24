@@ -4,9 +4,9 @@
 
 ## Resume point
 
-The active goal is the CV/project portfolio MVP in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md). The repository has a working FastAPI RAG backend but no Next.js frontend.
+The active goal is the CV/project portfolio MVP in [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md). The repository has a working FastAPI RAG backend and an initial Next.js App Router shell. Dependency installation and build are not verified.
 
-**Next task:** Create the Next.js frontend foundation and responsive portfolio page shell, following [NEXT_STEPS.md](NEXT_STEPS.md).
+**Next task:** Retry frontend dependency installation, then run lint, typecheck, and production build. See [NEXT_STEPS.md](NEXT_STEPS.md) for the exact sequence.
 
 ## Read first
 

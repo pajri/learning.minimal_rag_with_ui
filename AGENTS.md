@@ -5,7 +5,8 @@ These instructions apply to Codex, Claude Code, and other coding agents working 
 ## 1. Repository boundaries
 
 - The monorepo migration is complete. The existing FastAPI/RAG application is under `backend/`; shared documentation is under root `documentation/`.
-- `frontend/` is a planned independent Next.js application and does not exist yet. Do not create it unless the project owner requests it.
+- The active product goal is a public CV/project portfolio MVP with a RAG assistant over the existing single corpus. The frontend is an independent Next.js application; the project owner has requested its implementation.
+- Keep the MVP small: do not add accounts, authentication, PostgreSQL, KB sharing, or multi-user authorization unless the project owner explicitly changes the product scope. Earlier multi-user ADRs are deferred and are not active MVP requirements.
 - Root `infrastructure/` is reserved for future deployment/operations configuration. The Python adapter package is `backend/infrastructure/`.
 - Preserve the backend's Hexagonal Architecture: HTTP adapters in `backend/api/`, use cases and DTOs in `backend/application/`, business/pipeline logic and ports in `backend/domain/`, and vendor/storage adapters in `backend/infrastructure/`.
 
@@ -27,6 +28,7 @@ These instructions apply to Codex, Claude Code, and other coding agents working 
 ## 4. Runtime conventions
 
 - Backend startup: from `backend/`, run `uvicorn api.main:app --reload` or `run.bat` on Windows.
+- Frontend startup: from `frontend/`, run `npm run dev`.
 - Backend settings derive their base directory from `backend/infrastructure/config.py`; keep the backend `.env` and `dataset/` at the expected paths. Chroma's default persistence path is relative to the process working directory.
 - The research notebook references legacy `app.*` modules absent from the current repository. Do not present it as runnable unless those imports are resolved or the notebook is explicitly treated as legacy.
 
@@ -36,9 +38,9 @@ At the start of a new session or task, read these files in order:
 
 1. `AGENTS.md` (this file): permanent repository rules and working constraints.
 2. `documentation/PROJECT_CONTEXT.md`: product purpose, repository layout, and stable architectural context.
-3. `documentation/ROADMAP.md`: authoritative project phases, current phase, phase status, dependencies, and exit criteria.
+3. `documentation/ROADMAP.md`: authoritative MVP scope and implementation sequence.
 4. `documentation/progress/CURRENT_STATE.md`: verified implementation facts, completed work, and known limitations.
-5. `documentation/progress/NEXT_STEPS.md`: ordered actionable tasks for the active phase.
+5. `documentation/progress/NEXT_STEPS.md`: immediate actionable tasks for the MVP.
 6. `documentation/progress/HANDOFF.md` when resuming work from another session or LLM.
 
 Then read only the task-relevant material:
@@ -52,9 +54,9 @@ Do not read every design document for every small task. Read all documents that 
 
 ## 6. Documentation responsibilities and authority
 
-- `ROADMAP.md` is the single authority for phase names, order, status, dependencies, and phase exit criteria.
+- `ROADMAP.md` is the single authority for MVP scope and implementation sequence.
 - `CURRENT_STATE.md` is the single current checkpoint for verified implementation status, completed-work summary, and known limitations. It is not a second roadmap or task checklist.
-- `NEXT_STEPS.md` is the actionable task list for the active phase. It does not replace the roadmap.
+- `NEXT_STEPS.md` is the immediate actionable task list. It does not replace the roadmap.
 - `HANDOFF.md` is a short session-resumption note: where to resume, what to read, and the immediate task. It points to the other documents instead of copying them.
 - `PROJECT_CONTEXT.md` is stable project context, not a progress log.
 - `ARCHITECTURE_DECISIONS.md` is an index. The individual ADR is authoritative for its detailed decision, rationale, and consequences.
@@ -82,7 +84,7 @@ Never use Accepted as a synonym for Implemented. Never mark work complete based 
 
 ## 8. Before a task
 
-1. Identify the active phase in `ROADMAP.md`.
+1. Identify the current MVP step in `ROADMAP.md` and `NEXT_STEPS.md`.
 2. Confirm the task is listed in `NEXT_STEPS.md` or explicitly approved by the project owner.
 3. Read the governing ADR, architecture, and API documents.
 4. Inspect the relevant source and tests to establish the actual starting state.
@@ -95,16 +97,17 @@ Never use Accepted as a synonym for Implemented. Never mark work complete based 
 3. Update `CURRENT_STATE.md` with verified outcomes and newly discovered limitations.
 4. Update `NEXT_STEPS.md` with completed/pending tasks and the next concrete action.
 5. Update `HANDOFF.md` when a session ends or another LLM needs to resume.
-6. Update `ROADMAP.md` only when phase-level scope/status/dependencies/exit criteria change or a phase transition occurs.
+6. Update `ROADMAP.md` when MVP scope, sequence, or step status changes.
 7. Do not create additional progress, handoff, or workflow files; use the existing files according to their responsibilities.
 
-## 10. Phase transition control
+## 10. MVP scope control
 
-A phase transition requires verified exit criteria from `ROADMAP.md` and explicit project-owner approval. The LLM must not independently mark a phase complete, skip a phase, or begin the next phase. When a transition is approved, update `ROADMAP.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`, and `HANDOFF.md` together.
+Keep implementation within the CV/project portfolio MVP in `PROJECT_CONTEXT.md` and `ROADMAP.md`. Do not restore deferred multi-user scope or add enterprise infrastructure without an explicit project-owner request. When the owner changes MVP scope, update `PROJECT_CONTEXT.md`, `ROADMAP.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`, and `HANDOFF.md` together.
 
 ## 11. Scope and safety
 
 - For documentation-only tasks, do not modify application source code.
 - Do not implement product features unless explicitly requested and authorized.
 - Do not change an accepted ADR without discussing the change with the project owner and recording its rationale.
+- Keep unprovided CV, employment, education, and contact details as editable placeholders; do not invent personal facts.
 - Do not describe target/proposed behavior as current implementation.
