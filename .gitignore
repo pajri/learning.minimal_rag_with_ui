@@ -212,7 +212,11 @@ chroma_db/
 ragas_dataset*.json
 # Local environment and runtime data
 .env
-chroma_db/
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+**/chroma_db/
 __pycache__/
 *.py[cod]
 code.ui.*

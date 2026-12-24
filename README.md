@@ -1,58 +1,42 @@
-# RAG API (FastAPI + ChromaDB + Ollama)
+# RAG Project Monorepo
 
-A small Retrieval-Augmented Generation API with document ingestion, vector retrieval, reranking, LLM answer generation, and input/output filtering.
+A Retrieval-Augmented Generation service with a separate backend application and shared project documentation. The backend is FastAPI with ChromaDB, reranking, LLM answer generation, and input/output filtering. The monorepo layout is in place; the Next.js frontend has not been created.
 
-## Architecture
+## Repository structure
 
-- `api/`: FastAPI endpoints, schemas, and dependency wiring.
-- `application/`: use-case services, DTOs, and RAG pipeline factory.
-- `domain/`: pipeline steps, ports, models, and framework-independent services.
-- `infrastructure/`: ChromaDB, Hugging Face embeddings, LLM, reranker, and filtering adapters.
-- `dataset/`: sample knowledge-base JSON files.
-- `notebooks/`: research and evaluation notebook source.
-- `console/`: interactive console and database inspection utilities.
-- `documentation/`: architecture diagrams.
+- `backend/`: existing FastAPI/RAG application, retaining its Hexagonal Architecture (`api/`, `application/`, `domain/`, and Python adapter package `infrastructure/`). Supporting assets and backend-specific setup live here too.
+- `documentation/`: shared architecture, decisions, API contract, diagrams, and progress.
+- `frontend/`: planned independent Next.js application; not created yet.
+- root `infrastructure/`: reserved for future deployment configuration; not created yet.
 
-## Requirements
+See [Monorepo Migration Plan](documentation/architecture/MONOREPO_MIGRATION_PLAN.md) for the migration record and [AGENTS.md](AGENTS.md) for repository guidance.
 
-- Python 3.10+
-- Ollama with the configured model available locally
-- pip
-- OpenAI API key for the configured moderation filters
+## Backend setup
 
-## Setup
+From the repository root:
 
-```bash
+```powershell
 python -m venv .venv
-.venv\\Scripts\\activate
-pip install -r requirements.txt
+.venv\Scripts\activate
+pip install -r backend/requirements.txt
+Copy-Item backend/.env.example backend/.env
 ```
 
-Copy `.env.example` to `.env` and configure the keys:
+Configure provider credentials in `backend/.env`, then run the backend from its application directory:
 
-```dotenv
-OPENAI_API_KEY=<your_openai_api_key>
-DEEPSEEK_API_KEY=<your_deepseek_api_key>
-```
-
-The current API uses Ollama for answer generation and OpenAI for moderation. `DeepSeekProvider` is retained as an adapter but is not wired into the current API configuration.
-
-## Run
-
-```bash
+```powershell
+Set-Location backend
 uvicorn api.main:app --reload
 ```
 
-Or run `run.bat` on Windows. Open `http://localhost:8000/docs` to use Swagger UI.
+The equivalent launcher is `backend/run.bat`. Open `http://localhost:8000/docs` for Swagger UI. The process working directory is intentionally `backend/` so Python imports, `.env`, datasets, and relative Chroma persistence resolve consistently.
 
-Call `POST /ingest_file` to load the sample knowledge base, then `POST /ask` to query it. Example request bodies are in `sample_request/`.
+Run `POST /ingest_file` before `POST /ask` to load sample data. Ingestion currently clears both Chroma collections; preserve this behavior during structure changes and redesign it separately. Current routes and limitations are in [API_CONTRACT.md](documentation/api/API_CONTRACT.md), and implementation status is in [PROGRESS.md](documentation/progress/PROGRESS.md).
 
-## Important limitations
+## Current limitations
 
-- The local `chroma_db/` directory is generated at runtime and is not included in this archive. Run ingestion to populate it.
-- Ingestion intentionally clears the document and question collections before loading the supplied data, matching the current test workflow.
-- The question-mapping collection is populated during ingestion, but the current retrieval pipeline searches document chunks only.
-- Authentication and per-user document authorization are not implemented. Do not expose this API publicly before adding them.
-- Infrastructure objects are still initialized during import in `api.dependencies`; moving initialization into FastAPI lifespan is a separate improvement.
+- There is no Next.js application, PostgreSQL integration, authentication, or permission-aware retrieval yet.
+- ChromaDB data is runtime state and must not be committed. `.env` files are local configuration and must not be committed; example templates remain tracked.
+- The research notebook references legacy `app.*` modules absent from the backend source and should be treated as legacy until those imports are resolved.
 
-See `CLEANUP_NOTES.md` for the cleanup scope and retained experimental components.
+Start with [ARCHITECTURE.md](documentation/architecture/ARCHITECTURE.md) for current architecture and agreed target decisions.
