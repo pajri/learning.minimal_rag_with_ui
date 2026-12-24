@@ -1,14 +1,14 @@
 # MVP Roadmap
 
-**Last reviewed:** 2026-12-24  
+**Last reviewed:** 2026-12-25
 **Current phase:** Single-corpus upload, indexing, and chat MVP
 
 | Step | Outcome | Status |
 |---|---|---|
 | 1. General RAG UI | Next.js workspace for upload and chat | In Progress — lint, typecheck, tests, and build pass; browser visual/integration check remains |
-| 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | In Progress — API and UI source added; backend dependencies and integration unverified |
+| 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | In Progress — source and unit tests pass; API runtime/integration awaits `python-multipart` and `pypdf` in the active environment |
 | 3. RAG chat | Ask over the indexed corpus and display answer/source chunks | In Progress — existing `/ask` UI and API; end-to-end browser flow unverified |
-| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | Not Started |
+| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | In Progress — frontend lint, typecheck, tests, build, backend unit tests, and compile check pass; live API/browser flow remains |
 
 ## Exit criteria
 

@@ -4,7 +4,7 @@ See [ROADMAP.md](../ROADMAP.md) for the MVP sequence and [CURRENT_STATE.md](CURR
 
 ## Current task
 
-Verify the general document RAG workspace and upload → index → chat flow. Frontend lint, typecheck, tests, and build now pass. In the intended backend environment, install `backend/requirements.txt`, isolate the slow/conflicting test import noted in `CURRENT_STATE.md`, run `python -m unittest discover -s tests -v`, check API startup, and verify the browser flow.
+Verify the general document RAG workspace and upload → index → chat flow. Frontend lint, typecheck, tests, and build pass, and the three backend unit tests pass. First install `backend/requirements.txt` in the intended Python environment (the active interpreter lacks `python-multipart` and `pypdf`), then start FastAPI and verify PDF, DOCX, JSON, and TXT upload, Chroma replacement, and `/ask` in the browser.
 
 Exercise PDF, DOCX, JSON, TXT, invalid/empty files, and batch replacement. Verify the browser can upload, show success/error status, call `/ask`, and display returned source passages. Record exact commands/results in `CURRENT_STATE.md`.
 

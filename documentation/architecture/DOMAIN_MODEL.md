@@ -9,4 +9,4 @@ The MVP has no persisted account, Knowledge Base, membership, or permission doma
 | Question mapping | Chroma record with mapping ID and serialized document references; ingested but not used by `/ask` |
 | RAG request state | `RagPipelineContext` used by pipeline steps |
 
-For the portfolio MVP, prepare a single corpus from the owner's CV and project material. User accounts, KB ownership, memberships, document grants, and sessions belong to a possible later multi-user product and are not MVP requirements.
+For the general document RAG MVP, users can replace one corpus by uploading documents on any topic. User accounts, KB ownership, memberships, document grants, and sessions belong to a possible later multi-user product and are not MVP requirements.

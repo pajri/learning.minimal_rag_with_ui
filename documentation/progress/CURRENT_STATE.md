@@ -1,6 +1,6 @@
 # Current State
 
-**Checkpoint:** 2026-12-24
+**Checkpoint:** 2026-12-25
 
 ## Implemented in source
 
@@ -8,14 +8,14 @@
 - Exact-origin frontend CORS configuration.
 - Next.js general RAG workspace with Chat and Upload context tabs.
 - `/ingest_upload` accepts multiple PDF, DOCX, JSON, or TXT files, extracts text, chunks the documents, clears the current corpus, and writes the new chunks. Frontend reports selection, progress, errors, and counts.
-- Upload ingestion tests have been added for replacement/counts and rejection of an empty batch without deleting existing vectors. Frontend Node tests cover workspace/upload wiring and API answer parsing.
+- Upload ingestion tests pass for replacement/counts and rejection of an empty batch without deleting existing vectors. Frontend Node tests cover workspace/upload wiring and API answer parsing.
 
-## Not yet verified
+## Remaining verification
 
-- Frontend lint, TypeScript check, production build, and Node tests have passed. Browser integration and visual review remain unverified.
-- `python-multipart` and `pypdf` were not present in the active Python interpreter at inspection time; they and `python-docx` are now declared in `backend/requirements.txt`. Backend tests and API import need to be run in the intended environment after dependency installation.
+- Browser integration and visual review remain unverified.
+- `python-multipart` and `pypdf` are not present in the active Python interpreter; all three upload parser dependencies are declared in `backend/requirements.txt`. The backend API cannot be imported or exercised here until those requirements are installed in the intended environment.
 - No live upload-to-Chroma-to-ask check has been performed.
-- Backend test execution did not complete: `python -m unittest discover -s tests -v` remained in import/startup without output and was stopped; direct test invocation encountered a global `tests` package collision, and a corrected direct run loaded TensorFlow then was stopped after prolonged initialization. The cause of the slow import is not isolated.
+- Backend imports take a long time in this global Python environment because `langchain_text_splitters` imports NLTK/SciPy, Transformers, PyTorch, and TensorFlow. Setting `USE_TF=0` avoids the TensorFlow branch; first import remains slow. This is an environment startup cost, not a failing test.
 
 ## Known limitations
 
@@ -34,6 +34,7 @@
 - `npm test` from `frontend/`: 4 passed.
 - `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
 - `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
+- From `backend/`, `$env:MPLCONFIGDIR = Join-Path $env:TEMP 'rag-mpl-cache'; $env:USE_TF = '0'; python -m unittest discover -s tests -v`: 3 passed (CORS and 2 upload-ingestion tests).
 
 ## Immediate checkpoint
 
