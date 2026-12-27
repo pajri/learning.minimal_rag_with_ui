@@ -1,6 +1,6 @@
 # Current State
 
-**Checkpoint:** 2026-12-25
+**Checkpoint:** 2026-12-27
 
 ## Implemented in source
 
@@ -13,9 +13,9 @@
 ## Remaining verification
 
 - Browser integration and visual review remain unverified.
-- `python-multipart`, `pypdf`, and `langchain-huggingface` are absent from the active global interpreter. They were installed only into a temporary directory for parser/unit verification; the repository and global Python environment were not changed.
-- No live upload-to-Chroma-to-ask check has been performed.
-- API startup was attempted with temporary upload dependencies and Chroma pointed to a fresh temporary path. Startup reached Hugging Face embedding initialization, then failed because it could not fetch `BAAI/bge-small-en-v1.5` model files from `huggingface.co` under the current network restrictions.
+- `python-multipart`, `pypdf`, and `langchain-huggingface` are absent from the active global interpreter. They were installed only into a temporary directory for verification; the repository and global Python environment were not changed.
+- Upload and indexing were verified through the actual FastAPI app using all four supported formats and temporary Chroma storage. `/ask` and browser chat remain unverified because no Ollama service is listening on port 11434.
+- API startup and model initialization succeeded in offline mode using the locally cached embedding and reranker models. A fresh temporary Chroma path was used so existing vector data was not touched.
 - Backend imports take a long time in this global Python environment because `langchain_text_splitters` imports NLTK/SciPy, Transformers, PyTorch, and TensorFlow. Setting `USE_TF=0` avoids the TensorFlow branch; first import remains slow. This is an environment startup cost, not a failing test.
 
 ## Known limitations
@@ -35,14 +35,17 @@
 - `npm test` from `frontend/`: 4 passed.
 - `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
 - `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
-- Backend full suite: `python -m unittest discover -s tests -v` passed, 10 tests (CORS, ingestion replacement, and upload parser). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
+- Backend full suite: `python -m unittest discover -s tests -v` passed, 12 tests (CORS, ingestion replacement, upload parser, and HTTP route). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
 - `python .\tests\test_upload_parser.py -v` from `backend/`: 7 passed, including positive PDF extraction.
 
 ## Latest verification update
 
-- Added a positive PDF text extraction case to `backend/tests/test_upload_parser.py`; all 7 parser tests and all 10 backend tests pass.
-- Recompiled backend modules successfully.
-- Updated this checkpoint, roadmap, and handoff with the latest verification and model-download blocker.
+- Actual FastAPI app check uploaded TXT, JSON, DOCX, and PDF files to temporary Chroma storage: HTTP 200, 4 documents and 4 chunks returned.
+- An unsupported `.doc` upload returned HTTP 400. OpenAPI exposed `/ingest_upload`.
+- All 12 backend tests pass, including route tests with an injected ingestion service; backend compile check passes.
+- Frontend lint, typecheck, tests, and production build remain passing from the prior checkpoint.
+- Ollama command and local port 11434 are unavailable in this environment; no full RAG answer check was run.
+- Updated the roadmap, current state, next steps, and handoff with this checkpoint.
 
 ## Immediate checkpoint
 

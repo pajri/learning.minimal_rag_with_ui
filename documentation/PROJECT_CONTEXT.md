@@ -1,6 +1,6 @@
 # Project Context
 
-**Last reviewed:** 2026-12-25
+**Last reviewed:** 2026-12-27
 
 ## Goal
 
@@ -23,7 +23,7 @@ The current RAG flow is input filtering → query expansion → Chroma chunk sea
 
 ## Local configuration
 
-Backend dependencies are in `backend/requirements.txt`; run the API from `backend/` with `uvicorn api.main:app --reload`. Backend settings load `backend/.env`. Frontend dependencies and scripts are in `frontend/package.json`; set `NEXT_PUBLIC_RAG_API_URL` to the FastAPI base URL. FastAPI CORS uses `FRONTEND_ORIGIN` (default `http://localhost:3000`). Keep real credentials in untracked environment files.
+Backend dependencies are in `backend/requirements.txt`; run the API from `backend/` with `uvicorn api.main:app --reload`. Chat also needs the local Ollama service and the model configured by `LANGUAGE_MODEL` (default `qwen2:0.5b`). Backend settings load `backend/.env`. Frontend dependencies and scripts are in `frontend/package.json`; set `NEXT_PUBLIC_RAG_API_URL` to the FastAPI base URL. FastAPI CORS uses `FRONTEND_ORIGIN` (default `http://localhost:3000`). Keep real credentials in untracked environment files.
 
 ## Further reading
 

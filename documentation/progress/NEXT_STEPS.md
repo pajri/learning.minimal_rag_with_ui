@@ -4,8 +4,8 @@ See [ROADMAP.md](../ROADMAP.md) for the MVP sequence and [CURRENT_STATE.md](CURR
 
 ## Current task
 
-Verify the general document RAG workspace and upload → index → chat flow. Frontend lint, typecheck, tests, and build pass; all 10 backend unit tests pass. In the intended Python environment, install `backend/requirements.txt` and make the configured Hugging Face embedding/reranker model files available. Then start FastAPI and verify PDF, DOCX, JSON, and TXT upload, Chroma replacement, and `/ask` in the browser. The current environment cannot reach `huggingface.co` to download the embedding model.
+Verify the general document RAG workspace and upload → index → chat flow. Frontend checks and all 12 backend tests pass; actual FastAPI upload/indexing to temporary Chroma is verified. Next, install `backend/requirements.txt` in the intended Python environment, start Ollama on port 11434 with the configured `qwen2:0.5b` model available, then run FastAPI and verify `/ask` and source display in the browser. The active global Python interpreter lacks three declared upload dependencies, though temporary copies were used for verification.
 
-Exercise PDF, DOCX, JSON, TXT, invalid/empty files, and batch replacement. Verify the browser can upload, show success/error status, call `/ask`, and display returned source passages. Record exact commands/results in `CURRENT_STATE.md`.
+Verify browser upload status, `/ask`, and returned source passages. Record exact commands/results in `CURRENT_STATE.md`.
 
 Do not add multi-user or authentication features to this MVP.
