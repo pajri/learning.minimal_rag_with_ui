@@ -7,9 +7,18 @@ import { parseAskResponse } from "../lib/ask-response.mjs";
 test("workspace exposes Chat and Upload context views", async () => {
   const source = await readFile(new URL("../app/components/workspace.tsx", import.meta.url), "utf8");
   assert.match(source, /Chat/);
-  assert.match(source, /Upload context/);
+  assert.match(source, /Upload/);
   assert.match(source, /<AssistantPanel\s*\/>/);
   assert.match(source, /<UploadPanel\s*\/>/);
+  assert.match(source, /className="workspace-tabs"/);
+});
+
+test("home page has a header, one central workspace area, and a footer", async () => {
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(source, /<header className="site-header">/);
+  assert.match(source, /<main className="app-main"[\s\S]*<Workspace\s*\/>[\s\S]*<\/main>/);
+  assert.match(source, /<footer className="site-footer">/);
+  assert.doesNotMatch(source, /hero-art|hero-copy/);
 });
 
 test("upload panel sends selected files to the upload indexing route", async () => {

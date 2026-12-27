@@ -68,13 +68,10 @@ export function AssistantPanel() {
 
   return (
     <section className="assistant-section" id="assistant" aria-labelledby="assistant-title">
-      <div className="section-wrap assistant-wrap">
+      <div className="assistant-wrap">
         <div className="assistant-heading">
-          <div>
-            <p className="section-kicker"><span>02</span> / Ask your documents</p>
-            <h2 id="assistant-title">A little more context, on demand.</h2>
-          </div>
-          <p className="assistant-note">Ask about the material you indexed. Answers include source passages when available.</p>
+          <h1 id="assistant-title">Chat with your documents</h1>
+          <p className="assistant-note">Ask a question about the current collection. Sources are included when available.</p>
         </div>
 
         <div className="assistant-card">

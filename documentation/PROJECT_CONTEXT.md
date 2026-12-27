@@ -16,7 +16,7 @@ Build a small, demonstrable general document RAG application. A Next.js UI lets 
 ## Current repository
 
 - `backend/`: FastAPI RAG service with ports/adapters, ChromaDB, embeddings, reranking, filters, and LLM adapters.
-- `frontend/`: Next.js App Router UI for document upload/indexing and chat.
+- `frontend/`: Next.js App Router UI with a header bar, central Chat/Upload workspace, and footer bar.
 - `documentation/`: architecture, API contract, decisions, roadmap, and progress checkpoint.
 
 The current RAG flow is input filtering → query expansion → Chroma chunk search → distance filtering/deduplication → reranking → prompt construction → Ollama generation → output filtering → answer and source chunks. The question-mapping collection is not used by the ask pipeline.

@@ -6,12 +6,13 @@
 
 - The FastAPI backend exposes `/ingest_upload` for PDF, DOCX, JSON, and TXT, replacing the single Chroma corpus with parsed and chunked content.
 - The Next.js workspace has Chat and Upload context views. Chat submits questions and displays answers and source chunks; upload submits multipart `files` and displays indexing results/errors.
+- The frontend layout has a header bar, central workspace with horizontal Chat/Upload controls, and a compact footer bar. The earlier marketing hero and vertical navigation rail were removed.
 - Ollama defaults to the owner-selected `qwen3:1.7b` model.
 - The owner confirmed a browser chat response with a supported answer and four source chunks from `machine_learning_knowledge.json`.
 
 ## Verification
 
-- Frontend: 5 tests, lint, typecheck, and production build passed in the prior checkpoint.
+- Frontend after the layout simplification: 6 tests, lint, typecheck, and production build passed.
 - Backend: 18 tests and `python -m compileall -q api application domain infrastructure tests` passed in the prior checkpoint.
 - Actual FastAPI upload was verified today using Node's native `FormData` to POST `backend/dataset/machine_learning_knowledge.json` to `/ingest_upload`, with a fresh temporary Chroma path: HTTP 200, one document, 66 chunks. This exercised the same multipart field used by the UI; it did not verify the browser's visible upload interaction.
 - The owner then provided the upload result from the UI: `Ingestion completed`, one document, 66 chunks, `machine_learning_knowledge.json`. Together with the earlier owner-confirmed chat answer and sources, this verifies the upload → index → chat MVP flow.
@@ -31,4 +32,4 @@
 
 ## Runtime note
 
-The upload check used a temporary API process and temporary Chroma store. That API process was stopped after the request; Ollama remains running. No application source or repository dataset was changed during this check.
+The upload check used a temporary API process and temporary Chroma store. That API process was stopped after the request; Ollama remains running. The latest UI simplification changed frontend layout only, not the RAG API or backend behavior.

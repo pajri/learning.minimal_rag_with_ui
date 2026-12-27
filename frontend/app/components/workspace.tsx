@@ -6,14 +6,48 @@ import { UploadPanel } from "./upload-panel";
 
 export function Workspace() {
   const [view, setView] = useState<"chat" | "upload">("chat");
+
   return (
-    <section className="workspace section-wrap" aria-label="RAG workspace">
-      <nav className="workspace-rail" aria-label="Workspace views">
-        <button type="button" className={view === "chat" ? "active" : ""} onClick={() => setView("chat")} aria-current={view === "chat" ? "page" : undefined}>Chat</button>
-        <button type="button" className={view === "upload" ? "active" : ""} onClick={() => setView("upload")} aria-current={view === "upload" ? "page" : undefined}>Upload context</button>
+    <section className="workspace" aria-label="Document workspace">
+      <nav className="workspace-tabs" aria-label="Workspace views">
+        <button
+          id="chat-tab"
+          type="button"
+          aria-pressed={view === "chat"}
+          aria-controls="workspace-panel"
+          className={view === "chat" ? "active" : ""}
+          onClick={() => setView("chat")}
+        >
+          Chat
+        </button>
+        <button
+          id="upload-tab"
+          type="button"
+          aria-pressed={view === "upload"}
+          aria-controls="workspace-panel"
+          className={view === "upload" ? "active" : ""}
+          onClick={() => setView("upload")}
+        >
+          Upload
+        </button>
       </nav>
-      <div className="workspace-content" key={view}>
-        {view === "chat" ? <AssistantPanel /> : <section className="upload-view" aria-labelledby="upload-title"><p className="section-kicker"><span>02</span> / Knowledge base</p><h2 id="upload-title">Upload context</h2><p className="upload-intro">Add documents about any topic, then switch to Chat to ask about them.</p><UploadPanel /></section>}
+      <div
+        className="workspace-content"
+        id="workspace-panel"
+        role="region"
+        aria-labelledby={view === "chat" ? "chat-tab" : "upload-tab"}
+        key={view}
+        tabIndex={0}
+      >
+        {view === "chat" ? (
+          <AssistantPanel />
+        ) : (
+          <section className="upload-view" aria-labelledby="upload-title">
+            <h1 id="upload-title">Upload documents</h1>
+            <p className="upload-intro">Add PDF, DOCX, JSON, or TXT files to the current collection.</p>
+            <UploadPanel />
+          </section>
+        )}
       </div>
     </section>
   );
