@@ -9,6 +9,7 @@
 - Next.js general RAG workspace with Chat and Upload context tabs.
 - `/ingest_upload` accepts multiple PDF, DOCX, JSON, or TXT files, extracts text, chunks the documents, clears the current corpus, and writes the new chunks. Frontend reports selection, progress, errors, and counts.
 - Upload ingestion tests pass for replacement/counts and rejection of an empty batch without deleting existing vectors. Frontend Node tests cover workspace/upload wiring and API answer parsing.
+- `/ask` route unit tests cover successful answer/source serialization, safe input responses, rejected input, and rejected model output. These use stubbed services and do not verify Ollama generation.
 
 ## Remaining verification
 
@@ -35,14 +36,14 @@
 - `npm test` from `frontend/`: 4 passed.
 - `npm run build` from `frontend/`: passed; Next.js 16.5.3 statically generated `/` and `/_not-found`.
 - `python -m compileall -q api application domain infrastructure tests` from `backend/`: passed.
-- Backend full suite: `python -m unittest discover -s tests -v` passed, 12 tests (CORS, ingestion replacement, upload parser, and HTTP route). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, and a temporary `MPLCONFIGDIR`.
+- Backend full suite: `python -m unittest discover -s tests -v` passed, 16 tests (CORS, ingestion replacement, upload parser, upload HTTP route, and `/ask` route behavior). Verification used a temporary `PYTHONPATH` for packages missing from the global interpreter, `USE_TF=0`, a temporary `MPLCONFIGDIR`, and a temporary YOLO config directory.
 - `python .\tests\test_upload_parser.py -v` from `backend/`: 7 passed, including positive PDF extraction.
 
 ## Latest verification update
 
 - Actual FastAPI app check uploaded TXT, JSON, DOCX, and PDF files to temporary Chroma storage: HTTP 200, 4 documents and 4 chunks returned.
 - An unsupported `.doc` upload returned HTTP 400. OpenAPI exposed `/ingest_upload`.
-- All 12 backend tests pass, including route tests with an injected ingestion service; backend compile check passes.
+- Backend compile check passes, and the full suite now has 16 passing tests, including injected-service `/ingest_upload` and `/ask` route coverage.
 - Frontend lint, typecheck, tests, and production build remain passing from the prior checkpoint.
 - Ollama command and local port 11434 are unavailable in this environment; no full RAG answer check was run.
 - Updated the roadmap, current state, next steps, and handoff with this checkpoint.

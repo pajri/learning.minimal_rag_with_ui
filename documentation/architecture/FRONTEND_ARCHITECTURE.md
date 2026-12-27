@@ -2,7 +2,7 @@
 
 ## Status
 
-`frontend/` is an independent Next.js App Router app for the general document RAG MVP. Source includes a document selection/indexing panel and a chat panel; dependency/build and browser verification remain pending.
+`frontend/` is an independent Next.js App Router app for the general document RAG MVP. Source includes a document selection/indexing panel and a chat panel. Dependency installation, lint, typecheck, unit tests, and production build have passed; browser integration remains unverified.
 
 ## Responsibilities
 

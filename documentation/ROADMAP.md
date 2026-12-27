@@ -7,8 +7,8 @@
 |---|---|---|
 | 1. General RAG UI | Next.js workspace for upload and chat | Completed — lint, typecheck, tests, and production build pass; browser integration is tracked in step 4 |
 | 2. Upload and indexing | Upload PDF, DOCX, JSON, TXT; extract, chunk, and replace the Chroma corpus | Completed — actual FastAPI upload to temporary Chroma verified for all four formats; invalid file returns HTTP 400 |
-| 3. RAG chat | Ask over the indexed corpus and display answer/source chunks | In Progress — `/ask` UI and API exist; local Ollama is unavailable on port 11434, so RAG response and browser flow remain unverified |
-| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | In Progress — frontend checks, 12 backend tests, compile check, and actual upload/index verified; chat and browser flow remain |
+| 3. RAG chat | Ask over the indexed corpus and display answer/source chunks | In Progress — `/ask` UI and API exist; route behavior and source serialization have unit coverage, but local Ollama is unavailable on port 11434, so model response and browser flow remain unverified |
+| 4. MVP verification | Run backend/frontend checks and verify upload → index → chat locally | In Progress — frontend checks, 16 backend tests, compile check, and actual upload/index verified; model-backed chat and browser flow remain |
 
 ## Exit criteria
 
