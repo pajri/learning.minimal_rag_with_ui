@@ -19,7 +19,7 @@ pip install -r backend/requirements.txt
 Copy-Item backend/.env.example backend/.env
 ```
 
-Chat uses a local Ollama service. Start Ollama and make the model configured by `LANGUAGE_MODEL` available; the default is `qwen2:0.5b`. Set any provider configuration in `backend/.env`, then start the API:
+Chat uses a local Ollama service. Start Ollama and make the model configured by `LANGUAGE_MODEL` available; the default is `qwen3:1.7b`. Set any provider configuration in `backend/.env`, then start the API:
 
 ```powershell
 Set-Location backend

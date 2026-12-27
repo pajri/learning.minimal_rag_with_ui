@@ -26,7 +26,7 @@ class Settings(BaseSettings):
 
     # -- model identifiers -----------------------------------------------------
     embedding_model: str = "BAAI/bge-small-en-v1.5"
-    language_model: str = "qwen2:0.5b"
+    language_model: str = "qwen3:1.7b"
 
     # -- browser integration --------------------------------------------------
     frontend_origin: str = "http://localhost:3000"

@@ -91,11 +91,11 @@ export function AssistantPanel() {
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="Ask a question about your indexed documents…"
               rows={2}
-              maxLength={2000}
+              maxLength={1000}
               disabled={isLoading}
             />
             <div className="assistant-form-bottom">
-              <span>Answers use the documents in the current index.</span>
+              <span>Answers use the current index. Questions are limited to 1,000 characters.</span>
               <button className="button button-dark" type="submit" disabled={isLoading || !question.trim()}>
                 {isLoading ? "Thinking…" : "Ask question"} <span aria-hidden="true">↗</span>
               </button>

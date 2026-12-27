@@ -20,6 +20,12 @@ test("upload panel sends selected files to the upload indexing route", async () 
   assert.match(source, /replaces the current index/);
 });
 
+test("chat question length matches the backend input limit", async () => {
+  const source = await readFile(new URL("../app/components/assistant-panel.tsx", import.meta.url), "utf8");
+  assert.match(source, /maxLength=\{1000\}/);
+  assert.match(source, /limited to 1,000 characters/);
+});
+
 test("API response parsing returns answer and usable source text", () => {
   const result = parseAskResponse({ success: true, data: { question: "What is in the docs?", answer: "A useful answer.", source_documents: [{ page_content: "Source text", metadata: { source: "notes.txt" } }] } });
   assert.equal(result.answer, "A useful answer.");

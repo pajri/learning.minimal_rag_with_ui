@@ -7,7 +7,7 @@ Current backend routes are defined in `backend/api/routes.py`.
 | `POST /ingest` | Optional `document` and `question` strings containing serialized JSON | Clears both Chroma collections, then parses and loads supplied data. Returns document, question, and chunk counts. |
 | `POST /ingest_file` | No body | Clears both collections and loads configured local dataset files. |
 | `POST /ingest_upload` | Multipart form with one or more `files` | Extracts PDF, DOCX, JSON, or TXT text, then replaces the single document corpus. Returns document/chunk counts and filenames. Invalid or empty text returns HTTP 400. |
-| `POST /ask` | `{ "question": string }` | Applies filters and runs RAG. Returns an answer and source documents when available; rejected input returns HTTP 400. |
+| `POST /ask` | `{ "question": string }` (maximum 1,000 characters) | Applies filters and runs RAG. Returns an answer and source documents when available; rejected input returns HTTP 400. |
 
 Responses use the generic `ApiResponse` envelope (`success`, `message`, optional `data`, optional `error`), except FastAPI validation/errors. `/ingest_upload` returns filename/count fields in `data`. It has no authentication or authorization.
 

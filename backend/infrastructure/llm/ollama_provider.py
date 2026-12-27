@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 class OllamaProvider(LlmPort):
     """LLM adapter for locally-hosted Ollama models."""
 
-    def __init__(self, model: str = "qwen2:0.5b") -> None:
+    def __init__(self, model: str = "qwen3:1.7b") -> None:
         self._model = model
 
     def chat(self, system_prompt: str | None, user_prompt: str) -> str:

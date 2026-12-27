@@ -103,6 +103,24 @@ class AskRouteTests(unittest.TestCase):
         self.assertEqual(rag_service.questions, ["normalized question"])
         self.assertEqual(filtering_service.checked_output, "An answer.")
 
+    def test_empty_rag_result_returns_no_context_answer_without_sources(self):
+        rag_service.result = RagResult(
+            question="normalized question",
+            answer="",
+            source_documents=[
+                Document(page_content="Not relevant enough.", metadata={})
+            ],
+        )
+
+        response = self.call_route("A question without a supported answer")
+
+        self.assertEqual(
+            response.data.answer,
+            "I do not know the answer based on the provided context.",
+        )
+        self.assertEqual(response.data.source_documents, [])
+        self.assertIsNone(filtering_service.checked_output)
+
     def test_safe_response_skips_rag(self):
         filtering_service.input_outcome = FilterOutcome(
             decision=FilterDecision.SAFE_RESPONSE,
