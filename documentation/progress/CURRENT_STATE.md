@@ -15,7 +15,7 @@
 
 ## Remaining verification
 
-- Browser integration and visual review remain unverified. The Next.js dev server returned HTTP 200 for `/`; Playwright, Puppeteer, and the desktop browser-control runtime are unavailable. Edge headless DOM capture exited with code `-2147483645` after a fatal GPU-process error.
+- The owner confirmed the answer/source response was copied from the browser UI, so chat display is verified. Browser upload/index interaction remains unverified. The HAR shows browser `OPTIONS /ask` and `POST /ask` both returned HTTP 200. The Next.js dev server also returned HTTP 200 for `/`. Playwright, Puppeteer, and the desktop browser-control runtime are unavailable; Edge headless DOM capture exited with code `-2147483645` after a fatal GPU-process error.
 - `python-multipart`, `pypdf`, and `langchain-huggingface` are absent from the active global interpreter. They were installed only into a temporary directory for verification; the repository and global Python environment were not changed.
 - Upload and `/ask` were verified through the actual FastAPI app with temporary Chroma storage. The configured `qwen2:0.5b` returned an incorrect temperature despite returning the matching source. A process-only `qwen3:1.7b` override returned the supported answer and source. Browser chat remains unverified.
 - Ollama is available at `127.0.0.1:11434`; `qwen3:1.7b` is the configured default and was verified against the temporary test corpus.
@@ -51,6 +51,7 @@
 - With an environment-only `LANGUAGE_MODEL=qwen3:1.7b` override and the same temporary corpus, `/ask` returned `0 degrees Celsius` and the matching source. A direct prompt check with qwen3 also returned the supported value.
 - The project owner selected `qwen3:1.7b`; backend settings and the Ollama provider fallback now use it by default. Browser integration remains unverified.
 - `npm run dev -- --hostname 127.0.0.1 --port 3000` served `/` with HTTP 200 (17,288 bytes). Headless Edge did not render the page because its GPU process failed; no browser automation package/runtime is installed. The temporary frontend process and Node workers were stopped.
+- User-provided response copied from the browser UI for `What is machine learning?` contained a matching answer and four source chunks from `machine_learning_knowledge.json`. The HAR shows HTTP 200 and about 81.7 seconds latency. The owner confirmed this response came from the UI.
 - Updated the roadmap, current state, next steps, and handoff with this checkpoint.
 
 ## Immediate checkpoint
